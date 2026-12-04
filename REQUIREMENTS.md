@@ -28,8 +28,10 @@ worksheets by hand takes time, and free sites give one skill per sheet.
 - **Subtraction:** never a negative answer (the bigger number is always on top).
 - **Regrouping:** at least one carry (addition) or borrow (subtraction) in the problem.
   "No regrouping" means none at all.
-- **Pictures:** each page has rockets, flowers, unicorns, dinosaurs, rainbows and stars drawn
-  as outlines, so the child can color them in after finishing.
+- **Pictures:** each page has 6 outline pictures (animals, vehicles, rockets, robots, castles and more) drawn
+  as outlines, so the child can color them in after finishing. Pre-K to Grade 1 get simpler
+  pictures; Grades 2 and 3 get more detailed ones. No picture repeats in a day, and a new
+  worksheet picks pictures that were not on the last one.
 - **On-screen mode:** works on an iPad. Chalkboard look. The child taps an answer box and
   types with big on-screen number buttons. "Check my work" marks each answer right or
   wrong; wrong answers can be fixed and checked again.

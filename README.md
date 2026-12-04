@@ -3,7 +3,7 @@
 Fresh math worksheets every day for children in **Pre-K to Grade 3**.
 Print them, or solve them on screen on a chalkboard that works well on an iPad.
 
-Each printed page has outline pictures (rockets, flowers, unicorns, dinosaurs, rainbows and stars)
+Each printed page has outline pictures (animals, cars, aeroplanes, rockets, robots, castles and more)
 that the child can color in once the work is done.
 
 **Try it:** https://yadavruturaj.github.io/chalk-and-color/
@@ -43,7 +43,8 @@ No build step and no dependencies. Serve the folder with any static file server 
 
 | File | What it does |
 |---|---|
-| `index.html` | Page structure, and the coloring pictures drawn as SVG |
+| `index.html` | Page structure |
+| `pictures.js` | The coloring pictures (drawn as SVG) and how they are picked for each worksheet |
 | `problems.js` | Makes random problems and worksheets, following the rules above |
 | `app.js` | Draws the pages, saves choices, runs the chalkboard and the number buttons |
 | `styles.css` | Looks for the grown-up view, the printed pages and the chalkboard |
@@ -57,6 +58,7 @@ No build step and no dependencies. Serve the folder with any static file server 
 | v0.2 | 2026-12-03 | Stacked answers fill right to left (ones first, like on paper), with a blinking line showing where the next digit goes |
 | v0.3 | 2026-12-03 | One box per digit for bigger problems (ones box first, tap any box to fix it); quick facts like 7 × 5 use one box typed left to right |
 | v0.4 | 2026-12-04 | 2-digit × 2-digit gets two working lines plus the answer (only the answer is checked); pages with it hold one row fewer; answer key shows the working |
+| v0.5 | 2026-12-04 | 17 new coloring pictures (animals, vehicles, robot, castle and more); Grades 2–3 get the more detailed ones; no picture repeats in a day, and each new worksheet brings in different ones |
 
 ## Ideas for later
 

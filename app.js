@@ -37,9 +37,15 @@ function loadState() {
   };
   // New numbers every day: an old worksheet from another day is replaced.
   if (!result.worksheet || result.worksheet.date !== todayString()) {
-    result.worksheet = skills.length ? makeWorksheet(grade, skills) : null;
+    result.worksheet = skills.length ? makeWorksheet(grade, skills, picturesIn(result.worksheet)) : null;
   }
   return result;
+}
+
+// All the coloring pictures on a worksheet, so the next one can pick different ones.
+function picturesIn(worksheet) {
+  if (!worksheet) return [];
+  return worksheet.pages.flatMap(page => [...page.headPics, ...page.footPics]);
 }
 
 function saveState() {
@@ -48,7 +54,9 @@ function saveState() {
 
 // Makes new problems with the current choices.
 function newWorksheet() {
-  state.worksheet = state.skills.length ? makeWorksheet(state.grade, state.skills) : null;
+  state.worksheet = state.skills.length
+    ? makeWorksheet(state.grade, state.skills, picturesIn(state.worksheet))
+    : null;
   board.marks = [[], []];
   saveState();
   renderPaper();

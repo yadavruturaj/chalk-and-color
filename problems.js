@@ -136,16 +136,16 @@ const GRADES = {
   g3: { name: 'Grade 3', perPage: 20, columns: 4, big: false, skills: ['add3r', 'sub3r', 'mul1x1', 'mul2x1'] },
 };
 
-// The coloring pictures. Each page gets 2 at the top and 4 at the bottom.
-const PICTURES = ['rocket', 'flower', 'unicorn', 'dinosaur', 'rainbow', 'star'];
-
 const PAGES_PER_DAY = 2;
+
+// Each page gets 2 coloring pictures at the top and 4 at the bottom (see pictures.js).
+const PICTURES_PER_PAGE = 6;
 
 // ---------- Whole worksheet ----------
 
 // One page: the chosen skills take turns, then the order is mixed up.
 // The same problem never appears twice on a page.
-function makePage(skillIds, count) {
+function makePage(skillIds, count, pics) {
   const problems = [];
   const seen = new Set();
   let tries = 0;
@@ -160,7 +160,6 @@ function makePage(skillIds, count) {
     seen.add(key);
     problems.push(p);
   }
-  const pics = shuffle(PICTURES);
   return {
     problems: shuffle(problems),
     headPics: pics.slice(0, 2),
@@ -169,12 +168,17 @@ function makePage(skillIds, count) {
 }
 
 // The full worksheet for one day. "answers" holds what the child types on screen.
-function makeWorksheet(gradeId, skillIds) {
+// avoidPics: pictures from the last worksheet, so the new one gets different ones.
+function makeWorksheet(gradeId, skillIds, avoidPics = []) {
   const grade = GRADES[gradeId];
   // 2-digit x 2-digit needs room for two working lines, so the page drops one row of problems.
   const perPage = skillIds.includes('mul2x2') ? grade.perPage - grade.columns : grade.perPage;
+  // Pictures for both pages are picked together, so no picture appears twice in a day.
+  const pics = pickPictures(gradeId, PICTURES_PER_PAGE * PAGES_PER_DAY, avoidPics);
   const pages = [];
-  for (let i = 0; i < PAGES_PER_DAY; i++) pages.push(makePage(skillIds, perPage));
+  for (let i = 0; i < PAGES_PER_DAY; i++) {
+    pages.push(makePage(skillIds, perPage, pics.slice(i * PICTURES_PER_PAGE, (i + 1) * PICTURES_PER_PAGE)));
+  }
   return {
     date: todayString(),
     grade: gradeId,
