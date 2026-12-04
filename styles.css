@@ -313,6 +313,19 @@ select {
   box-shadow: 0 0 12px rgba(255, 229, 138, 0.5);
 }
 
+/* The blinking line where the next digit will go (stacked sums fill right to left) */
+.answer-box .cell.next { position: relative; }
+.answer-box .cell.next::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0.15em;
+  border-bottom: 3px solid var(--chalk-yellow);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
 /* After "Check my work" */
 .is-right .answer-box { border: 3px solid var(--chalk-green); color: var(--chalk-green); }
 .is-wrong .answer-box { border: 3px solid var(--chalk-pink); color: var(--chalk-pink); }

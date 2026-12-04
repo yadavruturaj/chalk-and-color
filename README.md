@@ -51,6 +51,7 @@ No build step and no dependencies. Serve the folder with any static file server 
 | Version | Date | Changes |
 |---|---|---|
 | v0.1 | 2026-12-03 | First version: math worksheets, coloring pictures, answer key, chalkboard mode for iPad |
+| v0.2 | 2026-12-03 | Stacked answers fill right to left (ones first, like on paper), with a blinking line showing where the next digit goes |
 
 ## Ideas for later
 

@@ -66,9 +66,12 @@ function pictureHTML(name, className = '') {
 
 // Puts each digit in its own fixed-width box, lined up on the right,
 // so ones sit under ones and tens under tens.
-function digitCells(text, width) {
+// If nextSpot is true, the empty box just left of the typed digits gets a
+// blinking line, to show the child where the next digit will go.
+function digitCells(text, width, nextSpot = false) {
+  const nextIndex = nextSpot ? width - text.length - 1 : -1;
   return text.padStart(width, ' ').split('')
-    .map(ch => `<span class="cell">${ch === ' ' ? '' : ch}</span>`)
+    .map((ch, i) => `<span class="cell${i === nextIndex ? ' next' : ''}">${ch === ' ' ? '' : ch}</span>`)
     .join('');
 }
 
@@ -249,7 +252,7 @@ function boardSlot(i, kind) {
     const picked = i === board.selected ? 'selected' : '';
     const label = `Answer for problem ${i + 1}`;
     if (kind === 'vertical') {
-      return `<button class="answer-box row ${picked} ${mark}" data-i="${i}" aria-label="${label}">${digitCells(typed, width)}</button>`;
+      return `<button class="answer-box row ${picked} ${mark}" data-i="${i}" aria-label="${label}">${digitCells(typed, width, Boolean(picked))}</button>`;
     }
     return `<button class="answer-box small ${picked} ${mark}" data-i="${i}" aria-label="${label}">${typed}</button>`;
   };
@@ -284,13 +287,21 @@ function pressKey(key) {
 
   if (key === 'next') {
     board.selected = (i + 1) % problems.length;
-  } else if (key === 'back') {
-    answers[i] = answers[i].slice(0, -1);
-    board.marks[board.page][i] = '';
   } else {
-    // Allow one digit more than the answer needs, so a wrong extra digit is possible but not endless.
-    const maxLength = String(problems[i].answer).length + 1;
-    if (answers[i].length < maxLength) answers[i] += key;
+    // Stacked sums are solved like on paper: ones first, then tens, then hundreds.
+    // So each new digit goes on the LEFT of the ones already typed.
+    // Other boxes (count, missing number) fill left to right like normal writing.
+    const rightToLeft = problems[i].kind === 'vertical';
+    if (key === 'back') {
+      // Delete removes the digit typed last.
+      answers[i] = rightToLeft ? answers[i].slice(1) : answers[i].slice(0, -1);
+    } else {
+      // Allow one digit more than the answer needs, so a wrong extra digit is possible but not endless.
+      const maxLength = String(problems[i].answer).length + 1;
+      if (answers[i].length < maxLength) {
+        answers[i] = rightToLeft ? key + answers[i] : answers[i] + key;
+      }
+    }
     board.marks[board.page][i] = '';
   }
   saveState();
