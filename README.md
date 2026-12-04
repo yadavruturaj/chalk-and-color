@@ -1,0 +1,57 @@
+# Chalk & Color
+
+Fresh math worksheets every day for children in **Pre-K to Grade 3**.
+Print them, or solve them on screen on a chalkboard that works well on an iPad.
+
+Each printed page has outline pictures (rockets, flowers, unicorns, dinosaurs, rainbows and stars)
+that the child can color in once the work is done.
+
+## How it works
+
+1. **Pick a grade.** The usual skills for that grade are ticked for you.
+2. **Change the skills** if you like: counting, missing numbers, addition and subtraction
+   (1 to 3 digits, with or without regrouping) and multiplication (1×1, 2×1, 3×1, 2×2).
+3. **Print or save as PDF.** You get 2 pages with the skills mixed together, plus an answer key.
+4. **Or solve on screen.** The child taps an answer box, types with the big number buttons,
+   and presses **Check my work**. Right answers turn green, wrong ones turn pink and can be fixed.
+   Getting everything right sets off a shower of stars.
+
+New numbers appear every day, or whenever you press **New numbers**.
+
+## Rules
+
+- Pre-K to Grade 1: 10 big problems per page. Grades 2 and 3: 20 problems per page.
+- "With regrouping" means at least one carry or borrow. "No regrouping" means none.
+- Subtraction never gives a negative answer.
+
+The full list is in [REQUIREMENTS.md](REQUIREMENTS.md).
+
+## Privacy
+
+Everything stays in your own browser (`localStorage`). Nothing is sent anywhere,
+and no child names are stored. The page uses no outside fonts or libraries, so it works offline once loaded.
+
+## Run it locally
+
+No build step and no dependencies. Serve the folder with any static file server and open `index.html`
+(the saved choices need `http://`, not `file://`).
+
+## Project files
+
+| File | What it does |
+|---|---|
+| `index.html` | Page structure, and the coloring pictures drawn as SVG |
+| `problems.js` | Makes random problems and worksheets, following the rules above |
+| `app.js` | Draws the pages, saves choices, runs the chalkboard and the number buttons |
+| `styles.css` | Looks for the grown-up view, the printed pages and the chalkboard |
+| `REQUIREMENTS.md` | What the app must do, agreed before building |
+
+## Version history
+
+| Version | Date | Changes |
+|---|---|---|
+| v0.1 | 2026-12-03 | First version: math worksheets, coloring pictures, answer key, chalkboard mode for iPad |
+
+## Ideas for later
+
+- Reading and composition pages (needs original or public-domain passages)
