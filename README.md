@@ -23,6 +23,7 @@ New numbers appear every day, or whenever you press **New numbers**.
 ## Rules
 
 - Pre-K to Grade 1: 10 big problems per page. Grades 2 and 3: 20 problems per page.
+  When 2-digit × 2-digit is picked, the page holds one row fewer (16 or 8) to leave room for working.
 - "With regrouping" means at least one carry or borrow. "No regrouping" means none.
 - Subtraction never gives a negative answer.
 
@@ -55,6 +56,7 @@ No build step and no dependencies. Serve the folder with any static file server 
 | v0.1 | 2026-12-03 | First version: math worksheets, coloring pictures, answer key, chalkboard mode for iPad |
 | v0.2 | 2026-12-03 | Stacked answers fill right to left (ones first, like on paper), with a blinking line showing where the next digit goes |
 | v0.3 | 2026-12-03 | One box per digit for bigger problems (ones box first, tap any box to fix it); quick facts like 7 × 5 use one box typed left to right |
+| v0.4 | 2026-12-04 | 2-digit × 2-digit gets two working lines plus the answer (only the answer is checked); pages with it hold one row fewer; answer key shows the working |
 
 ## Ideas for later
 

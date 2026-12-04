@@ -14,6 +14,7 @@ const board = {
   page: 0,          // which page the child is on
   selected: 0,      // which problem is picked
   cell: 0,          // which digit box is picked (for problems with one box per digit)
+  line: 'answer',   // which line is picked: 'answer', or 0 / 1 for the working lines of 2-digit x 2-digit
   marks: [[], []],  // after "Check my work": 'right', 'wrong' or 'blank' for each problem
 };
 
@@ -73,9 +74,41 @@ function digitCells(text, width) {
     .join('');
 }
 
+// A "two-line" problem is 2-digit x 2-digit multiplication. It gets two working
+// lines (one for each digit of the bottom number) that are added for the answer.
+function isTwoLine(p) {
+  return p.kind === 'vertical' && p.op === 'x' && p.bottom >= 10;
+}
+
 // How many columns a stacked problem needs (the sign takes one column).
+// Two-line problems always get 4, since a working line can be 4 digits (like 58 x 50 = 2900).
 function stackWidth(p) {
+  if (isTwoLine(p)) return 4;
   return Math.max(String(p.top).length, String(p.bottom).length + 1, String(p.answer).length);
+}
+
+// The lines a child writes on, top to bottom: two working lines then the
+// answer for two-line problems, otherwise just the answer.
+function linesOf(p) {
+  return isTwoLine(p) ? [0, 1, 'answer'] : ['answer'];
+}
+
+// What the child typed on one line. Working lines are kept apart from answers,
+// keyed by page and problem number, e.g. work["0-11"] = ["58", "2900"].
+function getLine(i, line) {
+  const ws = state.worksheet;
+  if (line === 'answer') return ws.answers[board.page][i];
+  const work = ws.work && ws.work[`${board.page}-${i}`];
+  return work ? work[line] : '';
+}
+
+function setLine(i, line, text) {
+  const ws = state.worksheet;
+  if (line === 'answer') { ws.answers[board.page][i] = text; return; }
+  ws.work = ws.work || {};
+  const key = `${board.page}-${i}`;
+  ws.work[key] = ws.work[key] || ['', ''];
+  ws.work[key][line] = text;
 }
 
 // A "quick fact" uses only single-digit numbers, like 7 x 5 or 6 + 8.
@@ -134,8 +167,15 @@ function problemHTML(p, i, answerSlot) {
 }
 
 // On paper: a blank space under the line, or an empty box to write in.
-function paperSlot(kind) {
-  return () => kind === 'vertical' ? '<div class="row write-space"></div>' : '<span class="write-box"></span>';
+// Two-line problems get room for two working lines, a second line to add under, and the answer.
+function paperSlot(p) {
+  return () => {
+    if (isTwoLine(p)) {
+      return '<div class="row write-space work"></div><div class="row write-space work"></div>'
+        + '<div class="bar"></div><div class="row write-space"></div>';
+    }
+    return p.kind === 'vertical' ? '<div class="row write-space"></div>' : '<span class="write-box"></span>';
+  };
 }
 
 // ---------- Paper (preview and print) ----------
@@ -154,7 +194,7 @@ function sheetHTML(page, pageIndex, ws) {
         ${pictureHTML(page.headPics[1], 'head-pic')}
       </header>
       <ol class="problems" style="--cols:${grade.columns}">
-        ${page.problems.map((p, i) => problemHTML(p, i, paperSlot(p.kind))).join('')}
+        ${page.problems.map((p, i) => problemHTML(p, i, paperSlot(p))).join('')}
       </ol>
       <footer class="sheet-foot">
         <p>All done? Now color the pictures!</p>
@@ -165,6 +205,12 @@ function sheetHTML(page, pageIndex, ws) {
 
 // The answer key shows each problem with its answer in bold.
 function keyLine(p) {
+  if (isTwoLine(p)) {
+    // Also show the two working lines, so a parent can check them.
+    const ones = p.top * (p.bottom % 10);
+    const tens = p.top * Math.floor(p.bottom / 10) * 10;
+    return `${p.top} ${OPS[p.op]} ${p.bottom} = <b>${p.answer}</b> <small>(${ones} + ${tens})</small>`;
+  }
   if (p.kind === 'vertical') return `${p.top} ${OPS[p.op]} ${p.bottom} = <b>${p.answer}</b>`;
   if (p.kind === 'count') return `Count the ${p.icon}s: <b>${p.answer}</b>`;
   return p.seq.map(v => v === null ? `<b>${p.answer}</b>` : v).join(', ');
@@ -252,11 +298,13 @@ function showChoices() {
 
 // ---------- Chalkboard (solve on screen) ----------
 
-// Picks a problem. For digit boxes, the ones box (far right) is picked first,
-// unless the child tapped a particular box.
-function selectProblem(i, cell = null) {
+// Picks a problem (and which line of it). For digit boxes, the ones box
+// (far right) is picked first, unless the child tapped a particular box.
+// Two-line problems start on the first working line.
+function selectProblem(i, cell = null, line = null) {
   const p = state.worksheet.pages[board.page].problems[i];
   board.selected = i;
+  board.line = line !== null ? line : linesOf(p)[0];
   board.cell = cell !== null ? cell : (usesDigitBoxes(p) ? stackWidth(p) - 1 : 0);
 }
 
@@ -276,7 +324,22 @@ function closeBoard() {
 
 const PLACE_NAMES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands'];
 
+// One row of digit boxes for one line of a problem.
+function digitBoxRow(i, p, line, width) {
+  const isPickedLine = i === board.selected && line === board.line;
+  const lineName = line === 'answer' ? '' : ` working line ${line + 1},`;
+  const boxes = digitsOf(p, getLine(i, line)).map((digit, c) => {
+    const picked = isPickedLine && c === board.cell ? 'selected' : '';
+    const label = `Problem ${i + 1},${lineName} ${PLACE_NAMES[width - 1 - c]} box`;
+    return `<button class="digit-box ${picked}" data-i="${i}" data-line="${line}" data-c="${c}" aria-label="${label}">${digit.trim()}</button>`;
+  }).join('');
+  const kind = line === 'answer' ? 'final' : 'work';
+  const plus = line === 1 ? '<span class="work-plus" aria-hidden="true">+</span>' : '';
+  return `<div class="digit-boxes row ${kind}">${plus}${boxes}</div>`;
+}
+
 // Where the child writes the answer on the chalkboard:
+// - 2-digit x 2-digit: two working lines, a line to add under, then the answer
 // - bigger stacked problems: one tappable box per digit
 // - quick facts: one box, typed left to right, lined up on the right
 // - count and missing number: one small box
@@ -284,14 +347,11 @@ function boardSlot(i, p) {
   return width => {
     const typed = state.worksheet.answers[board.page][i];
     const isPicked = i === board.selected;
-    if (usesDigitBoxes(p)) {
-      const boxes = digitsOf(p, typed).map((digit, c) => {
-        const picked = isPicked && c === board.cell ? 'selected' : '';
-        const label = `Problem ${i + 1}, ${PLACE_NAMES[width - 1 - c]} box`;
-        return `<button class="digit-box ${picked}" data-i="${i}" data-c="${c}" aria-label="${label}">${digit.trim()}</button>`;
-      }).join('');
-      return `<div class="digit-boxes row">${boxes}</div>`;
+    if (isTwoLine(p)) {
+      return digitBoxRow(i, p, 0, width) + digitBoxRow(i, p, 1, width)
+        + '<div class="bar"></div>' + digitBoxRow(i, p, 'answer', width);
     }
+    if (usesDigitBoxes(p)) return digitBoxRow(i, p, 'answer', width);
     const picked = isPicked ? 'selected' : '';
     const label = `Answer for problem ${i + 1}`;
     if (p.kind === 'vertical') {
@@ -331,11 +391,15 @@ function pressKey(key) {
   const p = problems[i];
 
   if (key === 'next') {
-    selectProblem((i + 1) % problems.length);
+    // On a two-line problem, "Next" first steps down through its lines.
+    const lines = linesOf(p);
+    const lineIndex = lines.indexOf(board.line);
+    if (lineIndex < lines.length - 1) selectProblem(i, null, lines[lineIndex + 1]);
+    else selectProblem((i + 1) % problems.length);
   } else if (usesDigitBoxes(p)) {
     // Digit boxes work like paper: write in the picked box, then move one box
     // to the left (ones, then tens, then hundreds).
-    const digits = digitsOf(p, answers[i]);
+    const digits = digitsOf(p, getLine(i, board.line));
     if (key === 'back') {
       // Delete clears the picked box. If it's already empty, it steps back
       // to the box on the right (the one written just before) and clears that.
@@ -345,8 +409,9 @@ function pressKey(key) {
       digits[board.cell] = key;
       if (board.cell > 0) board.cell--;
     }
-    answers[i] = digits.join('');
-    board.marks[board.page][i] = '';
+    setLine(i, board.line, digits.join(''));
+    // Only the answer line is checked, so changing a working line keeps the mark.
+    if (board.line === 'answer') board.marks[board.page][i] = '';
   } else {
     // Quick facts, counting and missing numbers: typed left to right like normal writing.
     if (key === 'back') {
@@ -424,7 +489,9 @@ function setUpBoard() {
   $('#board-problems').addEventListener('click', e => {
     const box = e.target.closest('.answer-box, .digit-box');
     if (!box) return;
-    selectProblem(Number(box.dataset.i), box.dataset.c !== undefined ? Number(box.dataset.c) : null);
+    const line = box.dataset.line === undefined ? null
+      : box.dataset.line === 'answer' ? 'answer' : Number(box.dataset.line);
+    selectProblem(Number(box.dataset.i), box.dataset.c !== undefined ? Number(box.dataset.c) : null, line);
     renderBoard();
   });
 

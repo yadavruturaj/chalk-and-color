@@ -181,6 +181,7 @@ select {
 .op { text-align: left; }
 .bar { border-top: 2.5px solid currentColor; margin-top: 2px; }
 .write-space { height: 1.3em; }
+.write-space.work { height: 1.1em; }
 
 /* Count the pictures */
 .count { text-align: center; }
@@ -337,9 +338,17 @@ select {
   background: rgba(255, 229, 138, 0.18);
   box-shadow: 0 0 12px rgba(255, 229, 138, 0.5);
 }
-.is-right .digit-box { border: 2.5px solid var(--chalk-green); color: var(--chalk-green); }
-.is-wrong .digit-box { border: 2.5px solid var(--chalk-pink); color: var(--chalk-pink); }
-.is-blank .digit-box { border-color: rgba(255, 229, 138, 0.8); }
+/* Only the answer line is checked, so only it turns green or pink */
+.is-right .final .digit-box { border: 2.5px solid var(--chalk-green); color: var(--chalk-green); }
+.is-wrong .final .digit-box { border: 2.5px solid var(--chalk-pink); color: var(--chalk-pink); }
+.is-blank .final .digit-box { border-color: rgba(255, 229, 138, 0.8); }
+
+/* Working lines for 2-digit x 2-digit: a little smaller and fainter than the answer */
+.digit-boxes.work { position: relative; font-size: 0.85em; margin-top: 4px; }
+.digit-boxes.work .digit-box { width: calc(1.05em / 0.85 - 4px); border-color: rgba(244, 241, 230, 0.3); }
+.digit-boxes.work .digit-box.selected { border-color: var(--chalk-yellow); }
+.work-plus { position: absolute; left: -0.9em; top: 0.1em; }
+.digit-boxes + .bar { margin-top: 6px; }
 
 /* After "Check my work" */
 .is-right .answer-box { border: 3px solid var(--chalk-green); color: var(--chalk-green); }

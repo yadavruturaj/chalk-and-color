@@ -171,8 +171,10 @@ function makePage(skillIds, count) {
 // The full worksheet for one day. "answers" holds what the child types on screen.
 function makeWorksheet(gradeId, skillIds) {
   const grade = GRADES[gradeId];
+  // 2-digit x 2-digit needs room for two working lines, so the page drops one row of problems.
+  const perPage = skillIds.includes('mul2x2') ? grade.perPage - grade.columns : grade.perPage;
   const pages = [];
-  for (let i = 0; i < PAGES_PER_DAY; i++) pages.push(makePage(skillIds, grade.perPage));
+  for (let i = 0; i < PAGES_PER_DAY; i++) pages.push(makePage(skillIds, perPage));
   return {
     date: todayString(),
     grade: gradeId,
