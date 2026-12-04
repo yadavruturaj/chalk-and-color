@@ -12,7 +12,8 @@ let state = loadState();
 // Things that only matter while the chalkboard is open (not saved).
 const board = {
   page: 0,          // which page the child is on
-  selected: 0,      // which answer box is picked
+  selected: 0,      // which problem is picked
+  cell: 0,          // which digit box is picked (for problems with one box per digit)
   marks: [[], []],  // after "Check my work": 'right', 'wrong' or 'blank' for each problem
 };
 
@@ -66,13 +67,34 @@ function pictureHTML(name, className = '') {
 
 // Puts each digit in its own fixed-width box, lined up on the right,
 // so ones sit under ones and tens under tens.
-// If nextSpot is true, the empty box just left of the typed digits gets a
-// blinking line, to show the child where the next digit will go.
-function digitCells(text, width, nextSpot = false) {
-  const nextIndex = nextSpot ? width - text.length - 1 : -1;
+function digitCells(text, width) {
   return text.padStart(width, ' ').split('')
-    .map((ch, i) => `<span class="cell${i === nextIndex ? ' next' : ''}">${ch === ' ' ? '' : ch}</span>`)
+    .map(ch => `<span class="cell">${ch === ' ' ? '' : ch}</span>`)
     .join('');
+}
+
+// How many columns a stacked problem needs (the sign takes one column).
+function stackWidth(p) {
+  return Math.max(String(p.top).length, String(p.bottom).length + 1, String(p.answer).length);
+}
+
+// A "quick fact" uses only single-digit numbers, like 7 x 5 or 6 + 8.
+// Kids know these answers as a whole and write them left to right.
+function isQuickFact(p) {
+  return p.kind === 'vertical' && p.top < 10 && p.bottom < 10;
+}
+
+// Bigger stacked problems are worked column by column, so on screen
+// they get one box per digit.
+function usesDigitBoxes(p) {
+  return p.kind === 'vertical' && !isQuickFact(p);
+}
+
+// The typed answer for a digit-box problem, as one character per column
+// (' ' means that box is empty).
+function digitsOf(p, typed) {
+  const width = stackWidth(p);
+  return typed.padStart(width, ' ').slice(-width).split('');
 }
 
 // ---------- One problem ----------
@@ -84,7 +106,7 @@ function problemHTML(p, i, answerSlot) {
   if (p.kind === 'vertical') {
     const top = String(p.top);
     const bottom = String(p.bottom);
-    const width = Math.max(top.length, bottom.length + 1, String(p.answer).length);
+    const width = stackWidth(p);
     body = `
       <div class="stack">
         <div class="row">${digitCells(top, width)}</div>
@@ -230,9 +252,17 @@ function showChoices() {
 
 // ---------- Chalkboard (solve on screen) ----------
 
+// Picks a problem. For digit boxes, the ones box (far right) is picked first,
+// unless the child tapped a particular box.
+function selectProblem(i, cell = null) {
+  const p = state.worksheet.pages[board.page].problems[i];
+  board.selected = i;
+  board.cell = cell !== null ? cell : (usesDigitBoxes(p) ? stackWidth(p) - 1 : 0);
+}
+
 function openBoard() {
   board.page = 0;
-  board.selected = 0;
+  selectProblem(0);
   $('#setup-view').hidden = true;
   $('#board-view').hidden = false;
   window.scrollTo(0, 0);
@@ -244,17 +274,30 @@ function closeBoard() {
   $('#setup-view').hidden = false;
 }
 
-// The tappable answer box. It shows what the child typed and any check mark.
-function boardSlot(i, kind) {
+const PLACE_NAMES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands'];
+
+// Where the child writes the answer on the chalkboard:
+// - bigger stacked problems: one tappable box per digit
+// - quick facts: one box, typed left to right, lined up on the right
+// - count and missing number: one small box
+function boardSlot(i, p) {
   return width => {
     const typed = state.worksheet.answers[board.page][i];
-    const mark = board.marks[board.page][i] || '';
-    const picked = i === board.selected ? 'selected' : '';
-    const label = `Answer for problem ${i + 1}`;
-    if (kind === 'vertical') {
-      return `<button class="answer-box row ${picked} ${mark}" data-i="${i}" aria-label="${label}">${digitCells(typed, width, Boolean(picked))}</button>`;
+    const isPicked = i === board.selected;
+    if (usesDigitBoxes(p)) {
+      const boxes = digitsOf(p, typed).map((digit, c) => {
+        const picked = isPicked && c === board.cell ? 'selected' : '';
+        const label = `Problem ${i + 1}, ${PLACE_NAMES[width - 1 - c]} box`;
+        return `<button class="digit-box ${picked}" data-i="${i}" data-c="${c}" aria-label="${label}">${digit.trim()}</button>`;
+      }).join('');
+      return `<div class="digit-boxes row">${boxes}</div>`;
     }
-    return `<button class="answer-box small ${picked} ${mark}" data-i="${i}" aria-label="${label}">${typed}</button>`;
+    const picked = isPicked ? 'selected' : '';
+    const label = `Answer for problem ${i + 1}`;
+    if (p.kind === 'vertical') {
+      return `<button class="answer-box row ${picked}" data-i="${i}" aria-label="${label}">${digitCells(typed, width)}</button>`;
+    }
+    return `<button class="answer-box small ${picked}" data-i="${i}" aria-label="${label}">${typed}</button>`;
   };
 }
 
@@ -273,7 +316,7 @@ function renderBoard() {
   list.style.setProperty('--cols', grade.columns);
   list.classList.toggle('big', grade.big);
   list.innerHTML = page.problems.map((p, i) => {
-    const html = problemHTML(p, i, boardSlot(i, p.kind));
+    const html = problemHTML(p, i, boardSlot(i, p));
     const mark = board.marks[board.page][i];
     return mark ? html.replace('class="prob ', `class="prob is-${mark} `) : html;
   }).join('');
@@ -285,29 +328,40 @@ function pressKey(key) {
   const problems = state.worksheet.pages[board.page].problems;
   const i = board.selected;
 
+  const p = problems[i];
+
   if (key === 'next') {
-    board.selected = (i + 1) % problems.length;
-  } else {
-    // Stacked sums are solved like on paper: ones first, then tens, then hundreds.
-    // So each new digit goes on the LEFT of the ones already typed.
-    // Other boxes (count, missing number) fill left to right like normal writing.
-    const rightToLeft = problems[i].kind === 'vertical';
+    selectProblem((i + 1) % problems.length);
+  } else if (usesDigitBoxes(p)) {
+    // Digit boxes work like paper: write in the picked box, then move one box
+    // to the left (ones, then tens, then hundreds).
+    const digits = digitsOf(p, answers[i]);
     if (key === 'back') {
-      // Delete removes the digit typed last.
-      answers[i] = rightToLeft ? answers[i].slice(1) : answers[i].slice(0, -1);
+      // Delete clears the picked box. If it's already empty, it steps back
+      // to the box on the right (the one written just before) and clears that.
+      if (digits[board.cell] === ' ' && board.cell < digits.length - 1) board.cell++;
+      digits[board.cell] = ' ';
+    } else {
+      digits[board.cell] = key;
+      if (board.cell > 0) board.cell--;
+    }
+    answers[i] = digits.join('');
+    board.marks[board.page][i] = '';
+  } else {
+    // Quick facts, counting and missing numbers: typed left to right like normal writing.
+    if (key === 'back') {
+      answers[i] = answers[i].slice(0, -1);
     } else {
       // Allow one digit more than the answer needs, so a wrong extra digit is possible but not endless.
-      const maxLength = String(problems[i].answer).length + 1;
-      if (answers[i].length < maxLength) {
-        answers[i] = rightToLeft ? key + answers[i] : answers[i] + key;
-      }
+      const maxLength = String(p.answer).length + 1;
+      if (answers[i].length < maxLength) answers[i] += key;
     }
     board.marks[board.page][i] = '';
   }
   saveState();
   renderBoard();
   if (key === 'next') {
-    const picked = document.querySelector('#board-problems .answer-box.selected');
+    const picked = document.querySelector('#board-problems .selected');
     if (picked) picked.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 }
@@ -318,8 +372,10 @@ function checkPage() {
   let right = 0;
   let blank = 0;
   board.marks[board.page] = problems.map((p, i) => {
-    if (answers[i] === '') { blank++; return 'blank'; }
-    if (Number(answers[i]) === p.answer) { right++; return 'right'; }
+    // Empty boxes on the left don't matter, but a gap in the middle (like "3 5") is wrong.
+    const typed = answers[i].trim();
+    if (typed === '') { blank++; return 'blank'; }
+    if (typed === String(p.answer)) { right++; return 'right'; }
     return 'wrong';
   });
 
@@ -359,16 +415,16 @@ function setUpBoard() {
     const tab = e.target.closest('[data-page]');
     if (!tab) return;
     board.page = Number(tab.dataset.page);
-    board.selected = 0;
+    selectProblem(0);
     $('#board-message').textContent = '';
     renderBoard();
   });
 
-  // Tapping an answer box picks it.
+  // Tapping an answer box (or one digit box) picks it.
   $('#board-problems').addEventListener('click', e => {
-    const box = e.target.closest('.answer-box');
+    const box = e.target.closest('.answer-box, .digit-box');
     if (!box) return;
-    board.selected = Number(box.dataset.i);
+    selectProblem(Number(box.dataset.i), box.dataset.c !== undefined ? Number(box.dataset.c) : null);
     renderBoard();
   });
 
