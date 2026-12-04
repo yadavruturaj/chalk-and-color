@@ -132,8 +132,8 @@ const GRADES = {
   prek: { name: 'Pre-K', perPage: 10, columns: 2, big: true, skills: ['count', 'missing'] },
   k: { name: 'Kindergarten', perPage: 10, columns: 2, big: true, skills: ['count', 'missing', 'add1'] },
   g1: { name: 'Grade 1', perPage: 10, columns: 2, big: true, skills: ['add1', 'sub1', 'add2'] },
-  g2: { name: 'Grade 2', perPage: 20, columns: 4, big: false, skills: ['add2r', 'sub2r', 'add3'] },
-  g3: { name: 'Grade 3', perPage: 20, columns: 4, big: false, skills: ['add3r', 'sub3r', 'mul1x1', 'mul2x1'] },
+  g2: { name: 'Grade 2', perPage: 15, columns: 3, big: false, skills: ['add2r', 'sub2r', 'add3'] },
+  g3: { name: 'Grade 3', perPage: 15, columns: 3, big: false, skills: ['add3r', 'sub3r', 'mul1x1', 'mul2x1'] },
 };
 
 const PAGES_PER_DAY = 2;
@@ -171,8 +171,10 @@ function makePage(skillIds, count, pics) {
 // avoidPics: pictures from the last worksheet, so the new one gets different ones.
 function makeWorksheet(gradeId, skillIds, avoidPics = []) {
   const grade = GRADES[gradeId];
-  // 2-digit x 2-digit needs room for two working lines, so the page drops one row of problems.
-  const perPage = skillIds.includes('mul2x2') ? grade.perPage - grade.columns : grade.perPage;
+  // 2-digit x 2-digit needs room for two working lines, so the page drops a row of problems
+  // (two rows in the big-print grades, where the numbers are larger).
+  const rowsToDrop = skillIds.includes('mul2x2') ? (grade.big ? 2 : 1) : 0;
+  const perPage = grade.perPage - rowsToDrop * grade.columns;
   // Pictures for both pages are picked together, so no picture appears twice in a day.
   const pics = pickPictures(gradeId, PICTURES_PER_PAGE * PAGES_PER_DAY, avoidPics);
   const pages = [];

@@ -19,8 +19,8 @@ worksheets by hand takes time, and free sites give one skill per sheet.
 
 ## 4. Rules
 - **Pages:** 2 math pages per day, with the chosen skills mixed together, plus an answer key page.
-- **Problems per page:** 10 large problems for Pre-K to Grade 1, 20 for Grades 2 and 3.
-  With 2-digit × 2-digit picked, one row fewer (8 or 16), to leave room for the working lines.
+- **Problems per page:** 10 large problems for Pre-K to Grade 1, 15 (3 columns) for Grades 2 and 3.
+  With 2-digit × 2-digit picked, 12 (or 6 in big print), to leave room for the working lines.
 - **2-digit × 2-digit:** two working lines (one per digit of the bottom number), then the
   answer under a second line. Only the answer is checked; the working lines are scratch space.
 - **Skills:** counting and missing numbers (Pre-K), addition and subtraction from 1-digit to
