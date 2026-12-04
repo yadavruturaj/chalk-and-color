@@ -36,7 +36,10 @@ function loadState() {
     worksheet: saved.worksheet || null,
   };
   // New numbers every day: an old worksheet from another day is replaced.
-  if (!result.worksheet || result.worksheet.date !== todayString()) {
+  // So is one made with an older page layout (a different number of problems per page).
+  const ws = result.worksheet;
+  const oldLayout = ws && ws.pages[0].problems.length !== problemsPerPage(ws.grade, ws.skills);
+  if (!ws || ws.date !== todayString() || oldLayout) {
     result.worksheet = skills.length ? makeWorksheet(grade, skills, picturesIn(result.worksheet)) : null;
   }
   return result;

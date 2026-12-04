@@ -167,14 +167,19 @@ function makePage(skillIds, count, pics) {
   };
 }
 
+// How many problems fit on a page for this grade and these skills.
+// 2-digit x 2-digit needs room for two working lines, so the page drops a row of problems
+// (two rows in the big-print grades, where the numbers are larger).
+function problemsPerPage(gradeId, skillIds) {
+  const grade = GRADES[gradeId];
+  const rowsToDrop = skillIds.includes('mul2x2') ? (grade.big ? 2 : 1) : 0;
+  return grade.perPage - rowsToDrop * grade.columns;
+}
+
 // The full worksheet for one day. "answers" holds what the child types on screen.
 // avoidPics: pictures from the last worksheet, so the new one gets different ones.
 function makeWorksheet(gradeId, skillIds, avoidPics = []) {
-  const grade = GRADES[gradeId];
-  // 2-digit x 2-digit needs room for two working lines, so the page drops a row of problems
-  // (two rows in the big-print grades, where the numbers are larger).
-  const rowsToDrop = skillIds.includes('mul2x2') ? (grade.big ? 2 : 1) : 0;
-  const perPage = grade.perPage - rowsToDrop * grade.columns;
+  const perPage = problemsPerPage(gradeId, skillIds);
   // Pictures for both pages are picked together, so no picture appears twice in a day.
   const pics = pickPictures(gradeId, PICTURES_PER_PAGE * PAGES_PER_DAY, avoidPics);
   const pages = [];
