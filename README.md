@@ -6,6 +6,8 @@ Print them, or solve them on screen on a chalkboard that works well on an iPad.
 Each printed page has outline pictures (rockets, flowers, unicorns, dinosaurs, rainbows and stars)
 that the child can color in once the work is done.
 
+**Try it:** https://yadavruturaj.github.io/chalk-and-color/
+
 ## How it works
 
 1. **Pick a grade.** The usual skills for that grade are ticked for you.
