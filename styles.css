@@ -434,3 +434,75 @@ select {
 .sheet .row { line-height: 1.15; }
 .sheet .write-space { height: 1.1em; }
 .sheet .write-space.work { height: 1em; }
+
+/* ===================== Reading page ===================== */
+
+/* Things with display: grid or flex would ignore "hidden" without this. */
+[hidden] { display: none !important; }
+
+.check-row.muted { opacity: 0.5; }
+
+/* --- On paper --- */
+.reading-sheet { font-size: 12pt; line-height: 1.32; }
+.reading-sheet .sheet-head { height: 0.85in; }
+.reading-sheet .head-pic { width: 0.85in; height: 0.85in; }
+.story { flex: none; font-family: Georgia, "Times New Roman", serif; }
+.story h3 { margin: 2px 0 0; font-family: var(--kid-font); font-size: 17pt; text-align: center; }
+.story-kind { margin: 0 0 4px; text-align: center; font-style: italic; font-size: 10pt; color: #555; }
+.story p { margin: 0 0 4px; text-indent: 1.2em; }
+.story .story-kind { text-indent: 0; }
+.questions { margin: 6px 0 0; padding: 6px 0 0; list-style: none; border-top: 2px dashed #999;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px 0.25in; font-size: 11pt; }
+.questions .q { break-inside: avoid; }
+.questions .q-wide { grid-column: 1 / -1; }
+.questions .q-text { margin: 0; font-weight: bold; }
+.q-num { margin-right: 4px; }
+.opts { margin: 1px 0 0; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.opt { display: inline-flex; align-items: center; gap: 4px; }
+.bubble { display: inline-flex; justify-content: center; align-items: center; width: 1.2em; height: 1.2em;
+  border: 1.5px solid #333; border-radius: 50%; font-size: 0.8em; }
+.order-items { margin: 1px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.order-blank { display: inline-block; width: 1.4em; border-bottom: 1.5px solid #333; margin-right: 5px; height: 1em; }
+.answer-lines span { display: block; height: 1.9em; border-bottom: 1.5px solid #777; }
+
+.key-reading { margin-top: 0.25in; }
+.key-reading h3 { margin: 0 0 4px; }
+.key-reading p { margin: 0 0 4px; }
+.key-reading ol { margin: 0; padding-left: 1.6em; line-height: 1.45; }
+
+/* --- On the chalkboard --- */
+.board-reading { max-width: 820px; margin: 0 auto; font-size: 1.3rem; line-height: 1.55; }
+.board-story h3 { margin: 0; text-align: center; font-size: 1.8rem; color: var(--chalk-yellow); }
+.board-story .story-kind { color: rgba(244, 241, 230, 0.75); }
+.board-story p { margin: 0 0 12px; }
+.board-questions { list-style: none; padding: 0; margin: 20px 0 0; border-top: 3px dashed rgba(244, 241, 230, 0.5); }
+.board-q { position: relative; padding: 14px 0 14px 34px; border-bottom: 1px dashed rgba(244, 241, 230, 0.25); }
+.board-q .q-text { margin: 0 0 8px; }
+.board-q .q-num { position: absolute; left: 0; color: var(--chalk-yellow); }
+.board-q .hint, .board-q .note { color: rgba(244, 241, 230, 0.75); font-size: 1rem; margin: 0 0 6px; }
+.board-q.is-right::after { left: 4px; bottom: auto; top: 46px; }
+.choices, .order-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.order-list { flex-direction: column; align-items: flex-start; }
+.choice-btn, .order-btn {
+  font: inherit; font-size: 1.15rem; color: var(--chalk); background: transparent; text-align: left;
+  border: 2.5px dashed rgba(244, 241, 230, 0.6); border-radius: 14px;
+  padding: 10px 16px; min-height: 52px; cursor: pointer; touch-action: manipulation;
+}
+.choice-btn.chosen { border-style: solid; border-color: var(--chalk-yellow); color: var(--chalk-yellow); }
+.order-btn { display: flex; align-items: center; gap: 12px; }
+.order-num { display: inline-flex; justify-content: center; align-items: center; flex: none;
+  width: 36px; height: 36px; border: 2.5px solid rgba(244, 241, 230, 0.7); border-radius: 50%; color: var(--chalk-yellow); }
+.is-right .chosen, .is-right .order-num { border-color: var(--chalk-green); color: var(--chalk-green); }
+.is-wrong .chosen, .is-wrong .order-num { border-color: var(--chalk-pink); color: var(--chalk-pink); }
+.is-blank .q-text { color: var(--chalk-yellow); }
+textarea.written {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 1.2rem; color: var(--chalk);
+  background: rgba(0, 0, 0, 0.15); border: 2.5px dashed rgba(244, 241, 230, 0.6); border-radius: 12px; padding: 10px;
+}
+textarea.written:focus { outline: none; border-style: solid; border-color: var(--chalk-yellow); }
+.sample { margin: 8px 0 0; color: var(--chalk-green); font-size: 1.05rem; }
+.samples-row { text-align: center; margin-top: 20px; }
+/* Grade 2 stories are shorter, so they get bigger print. */
+.reading-g2 { font-size: 13pt; }
+.reading-g2 .questions { font-size: 12pt; }
+.reading-g2 .answer-lines span { height: 2.3em; }

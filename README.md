@@ -1,6 +1,11 @@
+| v0.7 | 2026-12-08 | Reading page for Grades 2 and 3: 20 stories with lessons, questions on paper and on the chalkboard, answers in the answer key |
+| `reading-samples.md` | The first sample stories, written while planning the reading page |
+| `stories.js` | The 20 reading stories (10 for Grade 2, 10 for Grade 3) with their questions and answers |
+| `reading.js` | The reading page: picking a story, the printed page, the chalkboard questions and checking |
 # Chalk & Color
 
-Fresh math worksheets every day for children in **Pre-K to Grade 3**.
+Fresh math worksheets every day for children in **Pre-K to Grade 3**, plus a reading page
+for Grades 2 and 3.
 Print them, or solve them on screen on a chalkboard that works well on an iPad.
 
 Each printed page has outline pictures (animals, cars, aeroplanes, rockets, robots, castles and more)
@@ -16,7 +21,12 @@ that the child can color in once the work is done.
 3. **Print or save as PDF.** You get 2 pages with the skills mixed together, plus an answer key.
 4. **Or solve on screen.** The child taps an answer box, types with the big number buttons,
    and presses **Check my work**. Right answers turn green, wrong ones turn pink and can be fixed.
-   Getting everything right sets off a shower of stars.
+. **Reading (Grades 2 and 3).** A third page has a short story that teaches a lesson: an Aesop's fable,
+   a true story about a famous person, or a new story, all told in our own words. Questions mix
+   multiple choice, true or false, putting events in order, word meanings and written answers.
+   On screen, the tap questions are checked; written answers are typed and a grown-up reads them.
+   A new story comes each day, with no repeats until every story for the grade has been used.
+   Untick **Add a reading page** to skip it.
 
 New numbers appear every day, or whenever you press **New numbers**.
 
@@ -63,4 +73,5 @@ No build step and no dependencies. Serve the folder with any static file server 
 
 ## Ideas for later
 
-- Reading and composition pages (needs original or public-domain passages)
+- More stories, and reading for Grade 1
+- Composition (writing) pages

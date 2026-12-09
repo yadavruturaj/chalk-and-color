@@ -132,8 +132,8 @@ const GRADES = {
   prek: { name: 'Pre-K', perPage: 10, columns: 2, big: true, skills: ['count', 'missing'] },
   k: { name: 'Kindergarten', perPage: 10, columns: 2, big: true, skills: ['count', 'missing', 'add1'] },
   g1: { name: 'Grade 1', perPage: 10, columns: 2, big: true, skills: ['add1', 'sub1', 'add2'] },
-  g2: { name: 'Grade 2', perPage: 15, columns: 3, big: false, skills: ['add2r', 'sub2r', 'add3'] },
-  g3: { name: 'Grade 3', perPage: 15, columns: 3, big: false, skills: ['add3r', 'sub3r', 'mul1x1', 'mul2x1'] },
+  g2: { reading: true, name: 'Grade 2', perPage: 15, columns: 3, big: false, skills: ['add2r', 'sub2r', 'add3'] },
+  g3: { reading: true, name: 'Grade 3', perPage: 15, columns: 3, big: false, skills: ['add3r', 'sub3r', 'mul1x1', 'mul2x1'] },
 };
 
 const PAGES_PER_DAY = 2;

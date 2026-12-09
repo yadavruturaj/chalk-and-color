@@ -15,8 +15,15 @@ const board = {
   selected: 0,      // which problem is picked
   cell: 0,          // which digit box is picked (for problems with one box per digit)
   line: 'answer',   // which line is picked: 'answer', or 0 / 1 for the working lines of 2-digit x 2-digit
-  marks: [[], []],  // after "Check my work": 'right', 'wrong' or 'blank' for each problem
+  marks: {},        // after "Check my work": 'right', 'wrong' or 'blank' for each problem, per page
+  showSamples: false, // reading page: show the answers for grown-ups
 };
+
+// The check marks for one page (0, 1, or 'reading'), made empty the first time.
+function marksFor(page) {
+  if (!board.marks[page]) board.marks[page] = [];
+  return board.marks[page];
+}
 
 function loadState() {
   let saved = {};
@@ -33,6 +40,8 @@ function loadState() {
     grade,
     skills,
     includeKey: saved.includeKey !== false,
+    includeReading: saved.includeReading !== false,
+    storiesUsed: Array.isArray(saved.storiesUsed) ? saved.storiesUsed : [],
     worksheet: saved.worksheet || null,
   };
   // New numbers every day: an old worksheet from another day is replaced.
@@ -48,7 +57,8 @@ function loadState() {
 // All the coloring pictures on a worksheet, so the next one can pick different ones.
 function picturesIn(worksheet) {
   if (!worksheet) return [];
-  return worksheet.pages.flatMap(page => [...page.headPics, ...page.footPics]);
+  const pics = worksheet.pages.flatMap(page => [...page.headPics, ...page.footPics]);
+  return worksheet.reading ? [...pics, ...worksheet.reading.pics] : pics;
 }
 
 function saveState() {
@@ -56,11 +66,17 @@ function saveState() {
 }
 
 // Makes new problems with the current choices.
+// The story stays the same if it's still the same day and grade, so pressing
+// "New numbers" doesn't use up stories.
 function newWorksheet() {
+  const old = state.worksheet;
+  const keepStory = old && old.reading && old.date === todayString() && old.grade === state.grade
+    ? old.reading.storyId : null;
   state.worksheet = state.skills.length
-    ? makeWorksheet(state.grade, state.skills, picturesIn(state.worksheet))
+    ? makeWorksheet(state.grade, state.skills, picturesIn(old))
     : null;
-  board.marks = [[], []];
+  ensureReading(keepStory);
+  board.marks = {};
   saveState();
   renderPaper();
 }
@@ -191,6 +207,11 @@ function paperSlot(p) {
 
 // ---------- Paper (preview and print) ----------
 
+// All the pages for the day: the math pages, plus the reading page if there is one.
+function totalPages(ws) {
+  return ws.pages.length + (hasReadingPage(ws) ? 1 : 0);
+}
+
 function sheetHTML(page, pageIndex, ws) {
   const grade = GRADES[ws.grade];
   return `
@@ -199,7 +220,7 @@ function sheetHTML(page, pageIndex, ws) {
         ${pictureHTML(page.headPics[0], 'head-pic')}
         <div class="sheet-title">
           <h2>Math Fun!</h2>
-          <p class="sub">${grade.name} &middot; Page ${pageIndex + 1} of ${ws.pages.length}</p>
+          <p class="sub">${grade.name} &middot; Page ${pageIndex + 1} of ${totalPages(ws)}</p>
           <p class="write-lines"><span>Name <i class="line"></i></span><span>Date <i class="line short"></i></span></p>
         </div>
         ${pictureHTML(page.headPics[1], 'head-pic')}
@@ -238,6 +259,7 @@ function answerKeyHTML(ws) {
             <ol>${page.problems.map(p => `<li>${keyLine(p)}</li>`).join('')}</ol>
           </div>`).join('')}
       </div>
+      ${hasReadingPage(ws) ? readingKeyHTML(ws) : ''}
     </section>`;
 }
 
@@ -252,6 +274,7 @@ function renderPaper() {
     return;
   }
   let html = ws.pages.map((page, i) => sheetHTML(page, i, ws)).join('');
+  if (hasReadingPage(ws)) html += readingSheetHTML(ws, ws.pages.length + 1, totalPages(ws));
   if (state.includeKey) html += answerKeyHTML(ws);
   $('#paper').innerHTML = html;
 }
@@ -293,6 +316,14 @@ function buildControls() {
     renderPaper();
   });
 
+  // Switching reading on adds a story to today's worksheet (the math stays as it is).
+  $('#include-reading').addEventListener('change', e => {
+    state.includeReading = e.target.checked;
+    ensureReading();
+    saveState();
+    renderPaper();
+  });
+
   $('#new-btn').addEventListener('click', newWorksheet);
   $('#print-btn').addEventListener('click', () => window.print());
   $('#solve-btn').addEventListener('click', openBoard);
@@ -305,6 +336,11 @@ function showChoices() {
     box.checked = state.skills.includes(box.value);
   });
   $('#include-key').checked = state.includeKey;
+  // Reading is only for grades that have stories (Grades 2 and 3).
+  const gradeHasReading = Boolean(GRADES[state.grade].reading);
+  $('#include-reading').checked = state.includeReading;
+  $('#include-reading').disabled = !gradeHasReading;
+  $('#reading-row').classList.toggle('muted', !gradeHasReading);
 }
 
 // ---------- Chalkboard (solve on screen) ----------
@@ -374,21 +410,39 @@ function boardSlot(i, p) {
 
 function renderBoard() {
   const ws = state.worksheet;
-  const page = ws.pages[board.page];
   const grade = GRADES[ws.grade];
+  const onReading = board.page === 'reading';
 
-  $('#page-tabs').innerHTML = ws.pages.map((_, i) =>
+  // Tabs: Page 1, Page 2, and Reading when there is a reading page.
+  let tabs = ws.pages.map((_, i) =>
     `<button class="chalk-btn tab ${i === board.page ? 'active' : ''}" data-page="${i}">Page ${i + 1}</button>`).join('');
-  $('#board-heading').textContent = `Page ${board.page + 1}`;
-  $('#board-pic-left').setAttribute('href', `#pic-${page.headPics[0]}`);
-  $('#board-pic-right').setAttribute('href', `#pic-${page.headPics[1]}`);
+  if (hasReadingPage(ws)) {
+    tabs += `<button class="chalk-btn tab ${onReading ? 'active' : ''}" data-page="reading">Reading</button>`;
+  }
+  $('#page-tabs').innerHTML = tabs;
 
+  // The reading page has no number buttons: children tap answers or type with the keyboard.
+  $('#board-problems').hidden = onReading;
+  $('#board-reading').hidden = !onReading;
+  $('#keypad').hidden = onReading;
+
+  const pics = onReading ? ws.reading.pics : ws.pages[board.page].headPics;
+  $('#board-heading').textContent = onReading ? 'Reading' : `Page ${board.page + 1}`;
+  $('#board-pic-left').setAttribute('href', `#pic-${pics[0]}`);
+  $('#board-pic-right').setAttribute('href', `#pic-${pics[1]}`);
+
+  if (onReading) {
+    renderReadingBoard();
+    return;
+  }
+
+  const page = ws.pages[board.page];
   const list = $('#board-problems');
   list.style.setProperty('--cols', grade.columns);
   list.classList.toggle('big', grade.big);
   list.innerHTML = page.problems.map((p, i) => {
     const html = problemHTML(p, i, boardSlot(i, p));
-    const mark = board.marks[board.page][i];
+    const mark = marksFor(board.page)[i];
     return mark ? html.replace('class="prob ', `class="prob is-${mark} `) : html;
   }).join('');
 }
@@ -422,7 +476,7 @@ function pressKey(key) {
     }
     setLine(i, board.line, digits.join(''));
     // Only the answer line is checked, so changing a working line keeps the mark.
-    if (board.line === 'answer') board.marks[board.page][i] = '';
+    if (board.line === 'answer') marksFor(board.page)[i] = '';
   } else {
     // Quick facts, counting and missing numbers: typed left to right like normal writing.
     if (key === 'back') {
@@ -432,7 +486,7 @@ function pressKey(key) {
       const maxLength = String(p.answer).length + 1;
       if (answers[i].length < maxLength) answers[i] += key;
     }
-    board.marks[board.page][i] = '';
+    marksFor(board.page)[i] = '';
   }
   saveState();
   renderBoard();
@@ -443,6 +497,7 @@ function pressKey(key) {
 }
 
 function checkPage() {
+  if (board.page === 'reading') { checkReading(); return; }
   const problems = state.worksheet.pages[board.page].problems;
   const answers = state.worksheet.answers[board.page];
   let right = 0;
@@ -490,8 +545,9 @@ function setUpBoard() {
   $('#page-tabs').addEventListener('click', e => {
     const tab = e.target.closest('[data-page]');
     if (!tab) return;
-    board.page = Number(tab.dataset.page);
-    selectProblem(0);
+    const page = tab.dataset.page;
+    board.page = page === 'reading' ? 'reading' : Number(page);
+    if (board.page !== 'reading') selectProblem(0);
     $('#board-message').textContent = '';
     renderBoard();
   });
@@ -514,6 +570,8 @@ function setUpBoard() {
   // A real keyboard works too: digits, Backspace, and Enter or Tab for "next".
   document.addEventListener('keydown', e => {
     if ($('#board-view').hidden) return;
+    // On the reading page, keys are for typing written answers, not the number keypad.
+    if (board.page === 'reading') return;
     if (/^[0-9]$/.test(e.key)) pressKey(e.key);
     else if (e.key === 'Backspace') pressKey('back');
     else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); pressKey('next'); }
@@ -524,5 +582,7 @@ function setUpBoard() {
 
 buildControls();
 setUpBoard();
+setUpReadingBoard();
+ensureReading(); // add today's story if reading is on and it isn't there yet
 saveState();
 renderPaper();

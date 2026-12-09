@@ -56,6 +56,11 @@
           Print the answer key too
         </label>
 
+        <label class="check-row" id="reading-row">
+          <input type="checkbox" id="include-reading" checked>
+          Add a reading page (Grades 2 and 3)
+        </label>
+
         <div class="actions">
           <button id="solve-btn" class="btn btn-big">Solve on screen</button>
           <button id="print-btn" class="btn">Print or save as PDF</button>
@@ -86,6 +91,7 @@
 
       <p id="board-message" class="board-message" role="status"></p>
       <ol id="board-problems" class="problems"></ol>
+      <div id="board-reading" class="board-reading" hidden></div>
     </div>
 
     <!-- Big number buttons, so the iPad keyboard never covers the problems -->
@@ -101,6 +107,8 @@
 
   <script src="problems.js"></script>
   <script src="pictures.js"></script>
+  <script src="stories.js"></script>
+  <script src="reading.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
