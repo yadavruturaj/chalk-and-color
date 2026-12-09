@@ -36,6 +36,21 @@ worksheets by hand takes time, and free sites give one skill per sheet.
   types with big on-screen number buttons. "Check my work" marks each answer right or
   wrong; wrong answers can be fixed and checked again.
 
+## 4b. Reading (v2, agreed 2026-12-08)
+- **Pages:** 2 math pages + 1 reading page a day (3 pages), plus the answer key.
+- **Grades:** Grades 2 and 3 only for now. Pre-K to Grade 1 stay math-only.
+- **Stories:** written in our own words: Aesop's fables, true stories about famous people,
+  and new stories. Every story teaches a lesson. Facts in true stories must be correct;
+  well-loved stories that may not be proven are told as "people told stories like this".
+- **Questions:** a mix of multiple choice, true or false, putting events in order,
+  word meaning, and written answers. The answer key has the right answers, plus sample
+  answers for written questions.
+- **On screen:** choice, true/false and ordering questions are tapped and checked.
+  Written answers are typed on the iPad too; the app can't mark them, so a parent reads them.
+- **Adding stories:** Claude adds new stories straight into the app (the owner chose this over
+  reviewing each one first).
+- Samples: `reading-samples.md`.
+
 ## 5. Edge cases
 - No skills picked: show a friendly message instead of a worksheet.
 - Blank answers are marked "not answered", not wrong.
@@ -44,7 +59,7 @@ worksheets by hand takes time, and free sites give one skill per sheet.
 - Works without internet once the page has loaded (no outside fonts or libraries).
 
 ## 6. Out of scope (v1)
-- Reading and composition (v2: needs original or public-domain passages, because of copyright).
+- Reading for Pre-K to Grade 1 (reading for Grades 2 and 3 is planned for v2, see 4b).
 - Accounts, logins and progress reports over time.
 - Fractions, division, word problems and Grades 4+.
 
