@@ -75,6 +75,7 @@ No build step and no dependencies. Serve the folder with any static file server 
 | v0.7 | 2026-12-08 | Reading page for Grades 2 and 3: 20 stories with lessons, questions on paper and on the chalkboard, answers in the answer key |
 | v0.8 | 2026-12-29 | Grade 3, after a real test by a 3rd grader: no pictures, 18 math problems a page instead of 15, and 2 stories a day instead of 1 |
 | v0.9 | 2026-12-29 | 20 more Grade 3 stories (30 in all), so two a day last 15 days without a repeat |
+| v0.9.1 | 2026-12-29 | Right answers in the first 20 stories are now spread evenly across a, b and c (they were mostly "a", and never "c") |
 
 ## Ideas for later
 

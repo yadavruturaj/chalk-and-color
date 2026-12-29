@@ -30,7 +30,7 @@ const STORIES = [
       '"Thank you, friend," said the grasshopper. "Next summer, I will still sing, but I will work too!"',
     ],
     questions: [
-      { type: 'choice', q: 'What did the grasshopper do all summer?', options: ['He stored food', 'He sang and played', 'He built a house'], answer: 1 },
+      { type: 'choice', q: 'What did the grasshopper do all summer?', options: ['He stored food', 'He built a house', 'He sang and played'], answer: 2 },
       { type: 'choice', q: 'Why was the ant working so hard?', options: ['She was storing food for winter', 'She wanted to win a race', 'She was building a nest'], answer: 0 },
       { type: 'choice', q: 'The ant was "storing" food. What does storing mean?', options: ['Eating it fast', 'Keeping it to use later', 'Throwing it away'], answer: 1 },
       { type: 'truefalse', q: 'The grasshopper found lots of food in the winter.', answer: false },
@@ -55,8 +55,8 @@ const STORIES = [
     ],
     questions: [
       { type: 'choice', q: 'Where was Abraham Lincoln born?', options: ['In a big city', 'In a log cabin in Kentucky', 'In the White House'], answer: 1 },
-      { type: 'choice', q: 'What mistake did Abe find at the store?', options: ['He charged a woman too much', 'He lost some cloth', 'He gave away a book'], answer: 0 },
-      { type: 'choice', q: '"People trusted him." What does trusted mean?', options: ['They were afraid of him', 'They believed he would do the right thing', 'They did not know him'], answer: 1 },
+      { type: 'choice', q: 'What mistake did Abe find at the store?', options: ['He lost some cloth', 'He gave away a book', 'He charged a woman too much'], answer: 2 },
+      { type: 'choice', q: '"People trusted him." What does trusted mean?', options: ['They believed he would do the right thing', 'They were afraid of him', 'They did not know him'], answer: 0 },
       { type: 'truefalse', q: 'Abe kept the extra money because it was only a few pennies.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Abe became President.', n: 3 },
@@ -80,9 +80,9 @@ const STORIES = [
       '"Slow and steady wins the race," said Tortoise.',
     ],
     questions: [
-      { type: 'choice', q: 'Why did Hare stop during the race?', options: ['He hurt his leg', 'He took a nap', 'He got lost'], answer: 1 },
-      { type: 'choice', q: 'Who drew the starting line?', options: ['Fox', 'Owl', 'Tortoise'], answer: 0 },
-      { type: 'choice', q: 'Hare loved to "brag." What does brag mean?', options: ['Talk about how great you are', 'Help other people', 'Run very fast'], answer: 0 },
+      { type: 'choice', q: 'Why did Hare stop during the race?', options: ['He took a nap', 'He hurt his leg', 'He got lost'], answer: 0 },
+      { type: 'choice', q: 'Who drew the starting line?', options: ['Owl', 'Tortoise', 'Fox'], answer: 2 },
+      { type: 'choice', q: 'Hare loved to "brag." What does brag mean?', options: ['Help other people', 'Talk about how great you are', 'Run very fast'], answer: 1 },
       { type: 'truefalse', q: 'Tortoise stopped to rest because he was tired.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Hare fell asleep under a tree.', n: 2 },
@@ -106,9 +106,9 @@ const STORIES = [
       'From that day on, the lion and the mouse were good friends.',
     ],
     questions: [
-      { type: 'choice', q: 'Why did the lion wake up?', options: ['A mouse ran across his paw', 'It started to rain', 'A bird sang'], answer: 0 },
+      { type: 'choice', q: 'Why did the lion wake up?', options: ['It started to rain', 'A bird sang', 'A mouse ran across his paw'], answer: 2 },
       { type: 'choice', q: 'How did the mouse help the lion?', options: ['She called other lions', 'She chewed the ropes of the net', 'She chased the hunters away'], answer: 1 },
-      { type: 'choice', q: 'The ropes got "tighter." What does tighter mean?', options: ['Looser and easier to open', 'Pulled more closely together', 'Longer'], answer: 1 },
+      { type: 'choice', q: 'The ropes got "tighter." What does tighter mean?', options: ['Pulled more closely together', 'Looser and easier to open', 'Longer'], answer: 0 },
       { type: 'truefalse', q: 'At first, the lion thought a mouse could never help him.', answer: true },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'The lion was caught in a net.', n: 2 },
@@ -131,9 +131,9 @@ const STORIES = [
       'The wolf chased the sheep away into the forest. The boy sat on the hill and cried. He had learned that when you tell lies, people stop believing you, even when you tell the truth.',
     ],
     questions: [
-      { type: 'choice', q: 'Why did the boy shout "Wolf!" the first time?', options: ['He saw a wolf', 'He was bored and wanted a joke', 'He was lost'], answer: 1 },
+      { type: 'choice', q: 'Why did the boy shout "Wolf!" the first time?', options: ['He was bored and wanted a joke', 'He saw a wolf', 'He was lost'], answer: 0 },
       { type: 'choice', q: 'What happened when a real wolf came?', options: ['The villagers came quickly', 'Nobody came to help', 'The wolf ran away by itself'], answer: 1 },
-      { type: 'choice', q: 'The wolf "crept" toward the sheep. What does crept mean?', options: ['Moved slowly and quietly', 'Jumped high', 'Ran away'], answer: 0 },
+      { type: 'choice', q: 'The wolf "crept" toward the sheep. What does crept mean?', options: ['Jumped high', 'Ran away', 'Moved slowly and quietly'], answer: 2 },
       { type: 'truefalse', q: 'The villagers came to help every time the boy shouted.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'A real wolf came.', n: 3 },
@@ -158,7 +158,7 @@ const STORIES = [
     questions: [
       { type: 'choice', q: 'What was the crow looking for?', options: ['Food', 'Water', 'Her nest'], answer: 1 },
       { type: 'choice', q: 'Why couldn\'t the crow drink at first?', options: ['The water was too low to reach', 'The water was dirty', 'A cat was watching'], answer: 0 },
-      { type: 'choice', q: 'The water "rose" a little higher. What does rose mean?', options: ['Went up', 'Went down', 'Turned red'], answer: 0 },
+      { type: 'choice', q: 'The water "rose" a little higher. What does rose mean?', options: ['Went down', 'Turned red', 'Went up'], answer: 2 },
       { type: 'truefalse', q: 'The crow tipped the pitcher over to get the water.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'The crow dropped pebbles into the pitcher.', n: 2 },
@@ -180,9 +180,9 @@ const STORIES = [
       'Ruby\'s courage helped open the doors of schools for all children. Today, she still visits schools to teach kids about kindness.',
     ],
     questions: [
-      { type: 'choice', q: 'How old was Ruby on her first day at the new school?', options: ['Six', 'Ten', 'Three'], answer: 0 },
-      { type: 'choice', q: 'Why did the federal marshals walk with Ruby?', options: ['To carry her books', 'To keep her safe', 'To show her the way'], answer: 1 },
-      { type: 'choice', q: 'Ruby showed "courage." What does courage mean?', options: ['Being brave even when you are afraid', 'Being very fast', 'Being very tall'], answer: 0 },
+      { type: 'choice', q: 'How old was Ruby on her first day at the new school?', options: ['Ten', 'Three', 'Six'], answer: 2 },
+      { type: 'choice', q: 'Why did the federal marshals walk with Ruby?', options: ['To keep her safe', 'To carry her books', 'To show her the way'], answer: 0 },
+      { type: 'choice', q: 'Ruby showed "courage." What does courage mean?', options: ['Being very fast', 'Being brave even when you are afraid', 'Being very tall'], answer: 1 },
       { type: 'truefalse', q: 'Ruby had many classmates in her first year.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Mrs. Henry taught Ruby all year.', n: 2 },
@@ -205,7 +205,7 @@ const STORIES = [
     ],
     questions: [
       { type: 'choice', q: 'What toy did the brothers get as boys?', options: ['A toy car', 'A little flying machine', 'A kite'], answer: 1 },
-      { type: 'choice', q: 'What kind of shop did the brothers open?', options: ['A toy shop', 'A bicycle shop', 'A shoe shop'], answer: 1 },
+      { type: 'choice', q: 'What kind of shop did the brothers open?', options: ['A toy shop', 'A shoe shop', 'A bicycle shop'], answer: 2 },
       { type: 'choice', q: 'What is a "glider"?', options: ['A plane with no engine', 'A kind of bird', 'A bicycle'], answer: 0 },
       { type: 'truefalse', q: 'Every glider the brothers built flew well the first time.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
@@ -230,9 +230,9 @@ const STORIES = [
       '"Thank you for asking me to play," Amara told Leo. "You made me feel welcome."',
     ],
     questions: [
-      { type: 'choice', q: 'Where did Amara sit at recess?', options: ['On the swings', 'Alone on a bench', 'In the classroom'], answer: 1 },
-      { type: 'choice', q: 'Why did Leo understand how Amara felt?', options: ['He was new at school last year', 'He had a sister named Amara', 'He was her neighbor'], answer: 0 },
-      { type: 'choice', q: 'Leo made Amara feel "welcome." What does welcome mean?', options: ['Happy and wanted', 'Tired and sleepy', 'Angry'], answer: 0 },
+      { type: 'choice', q: 'Where did Amara sit at recess?', options: ['Alone on a bench', 'On the swings', 'In the classroom'], answer: 0 },
+      { type: 'choice', q: 'Why did Leo understand how Amara felt?', options: ['He had a sister named Amara', 'He was her neighbor', 'He was new at school last year'], answer: 2 },
+      { type: 'choice', q: 'Leo made Amara feel "welcome." What does welcome mean?', options: ['Tired and sleepy', 'Happy and wanted', 'Angry'], answer: 1 },
       { type: 'truefalse', q: 'Amara taught Leo a clapping game.', answer: true },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Amara taught a clapping game.', n: 3 },
@@ -255,7 +255,7 @@ const STORIES = [
       '"You see," said the Sun, "being gentle can do more than being rough."',
     ],
     questions: [
-      { type: 'choice', q: 'What did the Wind and the Sun argue about?', options: ['Who was stronger', 'Who was older', 'Who was bigger'], answer: 0 },
+      { type: 'choice', q: 'What did the Wind and the Sun argue about?', options: ['Who was older', 'Who was bigger', 'Who was stronger'], answer: 2 },
       { type: 'choice', q: 'What did the man do when the Wind blew hard?', options: ['He took off his coat', 'He held his coat tighter', 'He ran home'], answer: 1 },
       { type: 'choice', q: 'The Sun shone "gently." What does gently mean?', options: ['In a soft and kind way', 'In a loud and rough way', 'Very quickly'], answer: 0 },
       { type: 'truefalse', q: 'The Sun won the contest.', answer: true },
@@ -281,9 +281,9 @@ const STORIES = [
       'In 1903, Marie Curie became the first woman ever to win a Nobel Prize. In 1911 she won a second one. She was the first person in the world to win two!',
     ],
     questions: [
-      { type: 'choice', q: 'Why couldn\'t Maria go to university in Poland?', options: ['She did not like school', 'Girls were not allowed', 'The school was too far'], answer: 1 },
-      { type: 'choice', q: 'What plan did Maria and her sister make?', options: ['To take turns helping each other study', 'To open a store', 'To move to England'], answer: 0 },
-      { type: 'choice', q: 'Marie "discovered" two elements. What does discovered mean?', options: ['Found for the first time', 'Lost', 'Bought'], answer: 0 },
+      { type: 'choice', q: 'Why couldn\'t Maria go to university in Poland?', options: ['Girls were not allowed', 'She did not like school', 'The school was too far'], answer: 0 },
+      { type: 'choice', q: 'What plan did Maria and her sister make?', options: ['To open a store', 'To take turns helping each other study', 'To move to England'], answer: 1 },
+      { type: 'choice', q: 'Marie "discovered" two elements. What does discovered mean?', options: ['Lost', 'Bought', 'Found for the first time'], answer: 2 },
       { type: 'truefalse', q: 'Marie named polonium after France.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Marie won her first Nobel Prize.', n: 4 },
@@ -309,7 +309,7 @@ const STORIES = [
     questions: [
       { type: 'choice', q: 'What happened to Helen when she was a baby?', options: ['She moved to a new city', 'An illness left her unable to see or hear', 'She broke her arm'], answer: 1 },
       { type: 'choice', q: 'How did Anne Sullivan teach Helen words?', options: ['By spelling them into her hand', 'By showing her pictures', 'By playing music'], answer: 0 },
-      { type: 'choice', q: 'Helen felt "frustrated." What does frustrated mean?', options: ['Upset because you can\'t do something', 'Very sleepy', 'Proud and happy'], answer: 0 },
+      { type: 'choice', q: 'Helen felt "frustrated." What does frustrated mean?', options: ['Very sleepy', 'Proud and happy', 'Upset because you can\'t do something'], answer: 2 },
       { type: 'truefalse', q: 'Helen never learned to speak.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Anne spelled w-a-t-e-r at the pump.', n: 2 },
@@ -333,9 +333,9 @@ const STORIES = [
       'So George went to his lab. He found about 300 ways to use peanuts, in things like dyes, soaps, and paints. Many people think he invented peanut butter, but he didn\'t! Still, his ideas helped many families have better farms and better lives.',
     ],
     questions: [
-      { type: 'choice', q: 'Why did neighbors call George "the plant doctor"?', options: ['He could make sick plants healthy', 'He worked in a hospital', 'He sold medicine'], answer: 0 },
+      { type: 'choice', q: 'Why did neighbors call George "the plant doctor"?', options: ['He worked in a hospital', 'He sold medicine', 'He could make sick plants healthy'], answer: 2 },
       { type: 'choice', q: 'What problem did cotton cause for farmers?', options: ['It used up the good things in the soil', 'It was too heavy to carry', 'Birds ate it'], answer: 0 },
-      { type: 'choice', q: 'Their "crops" grew poorly. What are crops?', options: ['Plants grown on a farm', 'Farm animals', 'Farm tools'], answer: 0 },
+      { type: 'choice', q: 'Their "crops" grew poorly. What are crops?', options: ['Farm animals', 'Plants grown on a farm', 'Farm tools'], answer: 1 },
       { type: 'truefalse', q: 'George Washington Carver invented peanut butter.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'He taught at the Tuskegee Institute.', n: 3 },
@@ -358,8 +358,8 @@ const STORIES = [
       'Florence also kept careful records and drew charts to show that clean hospitals saved lives. After the war, she started a school to train nurses. Thanks to her, nursing became a respected job, and hospitals all over the world became cleaner and safer.',
     ],
     questions: [
-      { type: 'choice', q: 'How did Florence get her name?', options: ['From the city where she was born', 'From a flower', 'From her teacher'], answer: 0 },
-      { type: 'choice', q: 'What did Florence find at the army hospital?', options: ['It was clean and quiet', 'It was dirty and crowded', 'It had too many nurses'], answer: 1 },
+      { type: 'choice', q: 'How did Florence get her name?', options: ['From a flower', 'From the city where she was born', 'From her teacher'], answer: 1 },
+      { type: 'choice', q: 'What did Florence find at the army hospital?', options: ['It was clean and quiet', 'It had too many nurses', 'It was dirty and crowded'], answer: 2 },
       { type: 'choice', q: 'Nursing became a "respected" job. What does respected mean?', options: ['Thought of as good and important', 'Easy and fun', 'Paid a lot of money'], answer: 0 },
       { type: 'truefalse', q: 'Florence\'s family was happy that she wanted to be a nurse.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
@@ -385,8 +385,8 @@ const STORIES = [
     ],
     questions: [
       { type: 'choice', q: 'What disease did Wilma have as a child?', options: ['Polio', 'A cold', 'Chicken pox'], answer: 0 },
-      { type: 'choice', q: 'How did Wilma\'s brothers and sisters help her?', options: ['They rubbed her leg to make it stronger', 'They carried her to school', 'They bought her new shoes'], answer: 0 },
-      { type: 'choice', q: 'Wilma wore a leg "brace." What is a brace?', options: ['Something that holds a body part in place', 'A kind of shoe', 'A bandage for a cut'], answer: 0 },
+      { type: 'choice', q: 'How did Wilma\'s brothers and sisters help her?', options: ['They carried her to school', 'They bought her new shoes', 'They rubbed her leg to make it stronger'], answer: 2 },
+      { type: 'choice', q: 'Wilma wore a leg "brace." What is a brace?', options: ['A kind of shoe', 'Something that holds a body part in place', 'A bandage for a cut'], answer: 1 },
       { type: 'truefalse', q: 'Wilma won three gold medals at the 1960 Olympics.', answer: true },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Wilma won gold medals in Rome.', n: 4 },
@@ -412,7 +412,7 @@ const STORIES = [
       '"Thank you," said the fox, licking his lips. "Here is some advice in return for your cheese: don\'t trust someone who flatters you to get what they want." Then the fox trotted away, leaving the crow hungry on her branch.',
     ],
     questions: [
-      { type: 'choice', q: 'Where did the crow sit with the cheese?', options: ['On a rooftop', 'On the branch of a tall tree', 'On a fence'], answer: 1 },
+      { type: 'choice', q: 'Where did the crow sit with the cheese?', options: ['On a rooftop', 'On a fence', 'On the branch of a tall tree'], answer: 2 },
       { type: 'choice', q: 'Why did the fox say nice things to the crow?', options: ['He wanted to be her friend', 'He wanted to get her cheese', 'He wanted her to sing at a party'], answer: 1 },
       { type: 'choice', q: 'The fox "flatters" the crow. What does flatter mean?', options: ['Say nice things just to get something', 'Tell someone the plain truth', 'Yell at someone'], answer: 0 },
       { type: 'truefalse', q: 'The crow kept her cheese at the end of the story.', answer: false },
@@ -439,9 +439,9 @@ const STORIES = [
       'When it was quiet, Country Mouse picked up his things. "Thank you, cousin," he said, "but I am going home. I would rather eat my plain peas in peace than eat fancy food in fear."',
     ],
     questions: [
-      { type: 'choice', q: 'What did Country Mouse serve for dinner?', options: ['Cake and cheese', 'Barley, peas and corn', 'Bread and jam'], answer: 1 },
-      { type: 'choice', q: 'Why did the mice hide in a crack in the wall?', options: ['People and dogs came in', 'It started to rain', 'They were playing a game'], answer: 0 },
-      { type: 'choice', q: 'The cake was "delicious." What does delicious mean?', options: ['Very tasty', 'Very old', 'Very hard'], answer: 0 },
+      { type: 'choice', q: 'What did Country Mouse serve for dinner?', options: ['Barley, peas and corn', 'Cake and cheese', 'Bread and jam'], answer: 0 },
+      { type: 'choice', q: 'Why did the mice hide in a crack in the wall?', options: ['It started to rain', 'People and dogs came in', 'They were playing a game'], answer: 1 },
+      { type: 'choice', q: 'The cake was "delicious." What does delicious mean?', options: ['Very old', 'Very hard', 'Very tasty'], answer: 2 },
       { type: 'truefalse', q: 'Country Mouse decided to stay in the city.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'The mice crept into a grand house.', n: 2 },
@@ -467,9 +467,9 @@ const STORIES = [
       'The sons looked at the broken sticks, and then at each other. From that day on, they worked together, and the farm did better than ever.',
     ],
     questions: [
-      { type: 'choice', q: 'What did the sons often do?', options: ['Quarrel with each other', 'Go fishing', 'Sing songs'], answer: 0 },
-      { type: 'choice', q: 'What happened when the sons tried to break the bundle?', options: ['It broke easily', 'Nobody could break it', 'The string came loose'], answer: 1 },
-      { type: 'choice', q: 'The sons were "quarreling." What does quarreling mean?', options: ['Arguing', 'Laughing', 'Working'], answer: 0 },
+      { type: 'choice', q: 'What did the sons often do?', options: ['Go fishing', 'Quarrel with each other', 'Sing songs'], answer: 1 },
+      { type: 'choice', q: 'What happened when the sons tried to break the bundle?', options: ['Nobody could break it', 'It broke easily', 'The string came loose'], answer: 0 },
+      { type: 'choice', q: 'The sons were "quarreling." What does quarreling mean?', options: ['Laughing', 'Working', 'Arguing'], answer: 2 },
       { type: 'truefalse', q: 'Each single stick broke easily.', answer: true },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Each son tried to break the bundle.', n: 2 },
@@ -495,9 +495,9 @@ const STORIES = [
       '"The best part," Priya told her grandfather, "was finding out I was wrong!"',
     ],
     questions: [
-      { type: 'choice', q: 'What did Priya want to find out?', options: ['Which light helps beans grow best', 'How fast beans grow in water', 'Which soil is best'], answer: 0 },
+      { type: 'choice', q: 'What did Priya want to find out?', options: ['How fast beans grow in water', 'Which soil is best', 'Which light helps beans grow best'], answer: 2 },
       { type: 'choice', q: 'Why was the plant in the closet tall but pale?', options: ['It was reaching for light', 'It got too much water', 'It was a different kind of bean'], answer: 0 },
-      { type: 'choice', q: 'The judges were "impressed." What does impressed mean?', options: ['They thought it was very good', 'They were bored', 'They were confused'], answer: 0 },
+      { type: 'choice', q: 'The judges were "impressed." What does impressed mean?', options: ['They were bored', 'They thought it was very good', 'They were confused'], answer: 1 },
       { type: 'truefalse', q: 'Priya gave up when her results surprised her.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
         { text: 'Priya talked to Grandpa.', n: 3 },
@@ -521,8 +521,8 @@ const STORIES = [
       'The dog stood on the bridge with nothing at all. He walked home slowly, with his tail between his legs. He had been so busy wanting more that he lost what he already had.',
     ],
     questions: [
-      { type: 'choice', q: 'Where did the dog get the bone?', options: ['The butcher dropped it', 'He found it in the woods', 'A boy gave it to him'], answer: 0 },
-      { type: 'choice', q: 'What did the dog really see in the water?', options: ['Another dog', 'His own reflection', 'A fish'], answer: 1 },
+      { type: 'choice', q: 'Where did the dog get the bone?', options: ['He found it in the woods', 'The butcher dropped it', 'A boy gave it to him'], answer: 1 },
+      { type: 'choice', q: 'What did the dog really see in the water?', options: ['Another dog', 'A fish', 'His own reflection'], answer: 2 },
       { type: 'choice', q: 'What is a "reflection"?', options: ['A picture of yourself in water or a mirror', 'A shadow on the ground', 'A dream'], answer: 0 },
       { type: 'truefalse', q: 'The dog ended up with two bones.', answer: false },
       { type: 'order', q: 'Put these in the order they happened.', items: [
