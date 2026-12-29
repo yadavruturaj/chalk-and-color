@@ -54,6 +54,7 @@ No build step and no dependencies. Serve the folder with any static file server 
 | `index.html` | Page structure |
 | `pictures.js` | The coloring pictures (drawn as SVG) and how they are picked for each worksheet |
 | `stories.js` | The 20 reading stories (10 for Grade 2, 10 for Grade 3) with their questions and answers |
+| `stories-more.js` | 20 more Grade 3 stories, added to the same list |
 | `reading.js` | The reading page: picking a story, the printed page, the chalkboard questions and checking |
 | `problems.js` | Makes random problems and worksheets, following the rules above |
 | `app.js` | Draws the pages, saves choices, runs the chalkboard and the number buttons |
@@ -73,6 +74,7 @@ No build step and no dependencies. Serve the folder with any static file server 
 | v0.6 | 2026-12-04 | Roomier pages: Grades 2–3 get 15 problems in 3 columns, shorter header, pictures no longer cut off at the bottom |
 | v0.7 | 2026-12-08 | Reading page for Grades 2 and 3: 20 stories with lessons, questions on paper and on the chalkboard, answers in the answer key |
 | v0.8 | 2026-12-29 | Grade 3, after a real test by a 3rd grader: no pictures, 18 math problems a page instead of 15, and 2 stories a day instead of 1 |
+| v0.9 | 2026-12-29 | 20 more Grade 3 stories (30 in all), so two a day last 15 days without a repeat |
 
 ## Ideas for later
 
