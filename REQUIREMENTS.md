@@ -19,8 +19,9 @@ worksheets by hand takes time, and free sites give one skill per sheet.
 
 ## 4. Rules
 - **Pages:** 2 math pages per day, with the chosen skills mixed together, plus an answer key page.
-- **Problems per page:** 10 large problems for Pre-K to Grade 1, 15 (3 columns) for Grades 2 and 3.
-  With 2-digit × 2-digit picked, 12 (or 6 in big print), to leave room for the working lines.
+- **Problems per page:** 10 large problems for Pre-K to Grade 1, 15 (3 columns) for Grade 2,
+  18 (3 columns) for Grade 3 (changed 2026-12-29).
+  With 2-digit × 2-digit picked: 6 in big print, 12 for Grade 2, 15 for Grade 3, to leave room for the working lines.
 - **2-digit × 2-digit:** two working lines (one per digit of the bottom number), then the
   answer under a second line. Only the answer is checked; the working lines are scratch space.
 - **Skills:** counting and missing numbers (Pre-K), addition and subtraction from 1-digit to
@@ -28,16 +29,18 @@ worksheets by hand takes time, and free sites give one skill per sheet.
 - **Subtraction:** never a negative answer (the bigger number is always on top).
 - **Regrouping:** at least one carry (addition) or borrow (subtraction) in the problem.
   "No regrouping" means none at all.
-- **Pictures:** each page has 6 outline pictures (animals, vehicles, rockets, robots, castles and more) drawn
+- **Pictures:** none for Grade 3, on paper or on the chalkboard (changed 2026-12-29: the child testing it did not
+  color them). For the other grades, each page has 6 outline pictures (animals, vehicles, rockets, robots, castles and more) drawn
   as outlines, so the child can color them in after finishing. Pre-K to Grade 1 get simpler
-  pictures; Grades 2 and 3 get more detailed ones. No picture repeats in a day, and a new
+  pictures; Grade 2 gets more detailed ones. No picture repeats in a day, and a new
   worksheet picks pictures that were not on the last one.
 - **On-screen mode:** works on an iPad. Chalkboard look. The child taps an answer box and
   types with big on-screen number buttons. "Check my work" marks each answer right or
   wrong; wrong answers can be fixed and checked again.
 
 ## 4b. Reading (v2, agreed 2026-12-08)
-- **Pages:** 2 math pages + 1 reading page a day (3 pages), plus the answer key.
+- **Pages:** 2 math pages plus the reading pages, plus the answer key. Grade 2 gets 1 story a day and
+  Grade 3 gets 2 different ones (changed 2026-12-29).
 - **Grades:** Grades 2 and 3 only for now. Pre-K to Grade 1 stay math-only.
 - **Stories:** written in our own words: Aesop's fables, true stories about famous people,
   and new stories. Every story teaches a lesson. Facts in true stories must be correct;

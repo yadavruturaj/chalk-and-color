@@ -19,7 +19,7 @@ const board = {
   showSamples: false, // reading page: show the answers for grown-ups
 };
 
-// The check marks for one page (0, 1, or 'reading'), made empty the first time.
+// The check marks for one page (0, 1, 'reading-0' or 'reading-1'), made empty the first time.
 function marksFor(page) {
   if (!board.marks[page]) board.marks[page] = [];
   return board.marks[page];
@@ -49,7 +49,11 @@ function loadState() {
   const ws = result.worksheet;
   const oldLayout = ws && ws.pages[0].problems.length !== problemsPerPage(ws.grade, ws.skills);
   if (!ws || ws.date !== todayString() || oldLayout) {
-    result.worksheet = skills.length ? makeWorksheet(grade, skills, picturesIn(result.worksheet)) : null;
+    result.worksheet = skills.length ? makeWorksheet(grade, skills, picturesIn(ws)) : null;
+    // Only the math layout changed? Then keep today's stories and what was already answered.
+    if (result.worksheet && ws && ws.date === todayString() && ws.grade === grade) {
+      result.worksheet.readings = readingsOf(ws);
+    }
   }
   return result;
 }
@@ -58,7 +62,7 @@ function loadState() {
 function picturesIn(worksheet) {
   if (!worksheet) return [];
   const pics = worksheet.pages.flatMap(page => [...page.headPics, ...page.footPics]);
-  return worksheet.reading ? [...pics, ...worksheet.reading.pics] : pics;
+  return [...pics, ...readingsOf(worksheet).flatMap(reading => reading.pics)];
 }
 
 function saveState() {
@@ -66,16 +70,19 @@ function saveState() {
 }
 
 // Makes new problems with the current choices.
-// The story stays the same if it's still the same day and grade, so pressing
+// The stories stay the same if it's still the same day and grade, so pressing
 // "New numbers" doesn't use up stories.
 function newWorksheet() {
   const old = state.worksheet;
-  const keepStory = old && old.reading && old.date === todayString() && old.grade === state.grade
-    ? old.reading.storyId : null;
+  const keepStories = old && old.date === todayString() && old.grade === state.grade
+    ? readingsOf(old).map(reading => reading.storyId) : [];
   state.worksheet = state.skills.length
     ? makeWorksheet(state.grade, state.skills, picturesIn(old))
     : null;
-  ensureReading(keepStory);
+  if (state.worksheet) {
+    state.worksheet.readings = keepStories.map(storyId => newReading(state.worksheet, storyId));
+  }
+  ensureReadings();
   board.marks = {};
   saveState();
   renderPaper();
@@ -207,31 +214,31 @@ function paperSlot(p) {
 
 // ---------- Paper (preview and print) ----------
 
-// All the pages for the day: the math pages, plus the reading page if there is one.
+// All the pages for the day: the math pages, plus any reading pages.
 function totalPages(ws) {
-  return ws.pages.length + (hasReadingPage(ws) ? 1 : 0);
+  return ws.pages.length + shownReadings(ws).length;
 }
 
 function sheetHTML(page, pageIndex, ws) {
   const grade = GRADES[ws.grade];
   return `
-    <section class="sheet ${grade.big ? 'big' : ''}">
+    <section class="sheet ${grade.big ? 'big' : ''} ${hasPictures(ws.grade) ? '' : 'no-pics'}">
       <header class="sheet-head">
-        ${pictureHTML(page.headPics[0], 'head-pic')}
+        ${hasPictures(ws.grade) ? pictureHTML(page.headPics[0], 'head-pic') : ''}
         <div class="sheet-title">
           <h2>Math Fun!</h2>
           <p class="sub">${grade.name} &middot; Page ${pageIndex + 1} of ${totalPages(ws)}</p>
           <p class="write-lines"><span>Name <i class="line"></i></span><span>Date <i class="line short"></i></span></p>
         </div>
-        ${pictureHTML(page.headPics[1], 'head-pic')}
+        ${hasPictures(ws.grade) ? pictureHTML(page.headPics[1], 'head-pic') : ''}
       </header>
       <ol class="problems" style="--cols:${grade.columns}">
         ${page.problems.map((p, i) => problemHTML(p, i, paperSlot(p))).join('')}
       </ol>
-      <footer class="sheet-foot">
+      ${hasPictures(ws.grade) ? `<footer class="sheet-foot">
         <p>All done? Now color the pictures!</p>
         <div class="foot-pics">${page.footPics.map(name => pictureHTML(name, 'foot-pic')).join('')}</div>
-      </footer>
+      </footer>` : ''}
     </section>`;
 }
 
@@ -250,7 +257,7 @@ function keyLine(p) {
 
 function answerKeyHTML(ws) {
   return `
-    <section class="sheet key-sheet">
+    <section class="sheet key-sheet ${shownReadings(ws).length > 1 ? 'key-full' : ''}">
       <h2>Answer Key</h2>
       <div class="key-cols">
         ${ws.pages.map((page, pi) => `
@@ -259,7 +266,7 @@ function answerKeyHTML(ws) {
             <ol>${page.problems.map(p => `<li>${keyLine(p)}</li>`).join('')}</ol>
           </div>`).join('')}
       </div>
-      ${hasReadingPage(ws) ? readingKeyHTML(ws) : ''}
+      <div class="key-readings">${shownReadings(ws).map(readingKeyHTML).join('')}</div>
     </section>`;
 }
 
@@ -274,7 +281,8 @@ function renderPaper() {
     return;
   }
   let html = ws.pages.map((page, i) => sheetHTML(page, i, ws)).join('');
-  if (hasReadingPage(ws)) html += readingSheetHTML(ws, ws.pages.length + 1, totalPages(ws));
+  html += shownReadings(ws).map((reading, i) =>
+    readingSheetHTML(ws, reading, ws.pages.length + 1 + i, totalPages(ws))).join('');
   if (state.includeKey) html += answerKeyHTML(ws);
   $('#paper').innerHTML = html;
 }
@@ -316,10 +324,10 @@ function buildControls() {
     renderPaper();
   });
 
-  // Switching reading on adds a story to today's worksheet (the math stays as it is).
+  // Switching reading on adds the stories to today's worksheet (the math stays as it is).
   $('#include-reading').addEventListener('change', e => {
     state.includeReading = e.target.checked;
-    ensureReading();
+    ensureReadings();
     saveState();
     renderPaper();
   });
@@ -337,7 +345,7 @@ function showChoices() {
   });
   $('#include-key').checked = state.includeKey;
   // Reading is only for grades that have stories (Grades 2 and 3).
-  const gradeHasReading = Boolean(GRADES[state.grade].reading);
+  const gradeHasReading = Boolean(GRADES[state.grade].stories);
   $('#include-reading').checked = state.includeReading;
   $('#include-reading').disabled = !gradeHasReading;
   $('#reading-row').classList.toggle('muted', !gradeHasReading);
@@ -411,14 +419,16 @@ function boardSlot(i, p) {
 function renderBoard() {
   const ws = state.worksheet;
   const grade = GRADES[ws.grade];
-  const onReading = board.page === 'reading';
+  const reading = readingOnBoard();   // the open story, or null on a math page
+  const onReading = Boolean(reading);
 
-  // Tabs: Page 1, Page 2, and Reading when there is a reading page.
+  // Tabs: Page 1, Page 2, then Reading (or Story 1 and Story 2 when there are two).
   let tabs = ws.pages.map((_, i) =>
     `<button class="chalk-btn tab ${i === board.page ? 'active' : ''}" data-page="${i}">Page ${i + 1}</button>`).join('');
-  if (hasReadingPage(ws)) {
-    tabs += `<button class="chalk-btn tab ${onReading ? 'active' : ''}" data-page="reading">Reading</button>`;
-  }
+  const stories = shownReadings(ws);
+  const storyName = i => stories.length > 1 ? `Story ${i + 1}` : 'Reading';
+  tabs += stories.map((r, i) =>
+    `<button class="chalk-btn tab ${r === reading ? 'active' : ''}" data-page="reading-${i}">${storyName(i)}</button>`).join('');
   $('#page-tabs').innerHTML = tabs;
 
   // The reading page has no number buttons: children tap answers or type with the keyboard.
@@ -426,10 +436,14 @@ function renderBoard() {
   $('#board-reading').hidden = !onReading;
   $('#keypad').hidden = onReading;
 
-  const pics = onReading ? ws.reading.pics : ws.pages[board.page].headPics;
-  $('#board-heading').textContent = onReading ? 'Reading' : `Page ${board.page + 1}`;
-  $('#board-pic-left').setAttribute('href', `#pic-${pics[0]}`);
-  $('#board-pic-right').setAttribute('href', `#pic-${pics[1]}`);
+  $('#board-heading').textContent = onReading ? storyName(stories.indexOf(reading)) : `Page ${board.page + 1}`;
+  const showPics = hasPictures(ws.grade);
+  document.querySelectorAll('.board-pic').forEach(pic => pic.classList.toggle('gone', !showPics));
+  if (showPics) {
+    const pics = onReading ? reading.pics : ws.pages[board.page].headPics;
+    $('#board-pic-left').setAttribute('href', `#pic-${pics[0]}`);
+    $('#board-pic-right').setAttribute('href', `#pic-${pics[1]}`);
+  }
 
   if (onReading) {
     renderReadingBoard();
@@ -497,7 +511,7 @@ function pressKey(key) {
 }
 
 function checkPage() {
-  if (board.page === 'reading') { checkReading(); return; }
+  if (readingOnBoard()) { checkReading(); return; }
   const problems = state.worksheet.pages[board.page].problems;
   const answers = state.worksheet.answers[board.page];
   let right = 0;
@@ -546,8 +560,9 @@ function setUpBoard() {
     const tab = e.target.closest('[data-page]');
     if (!tab) return;
     const page = tab.dataset.page;
-    board.page = page === 'reading' ? 'reading' : Number(page);
-    if (board.page !== 'reading') selectProblem(0);
+    board.page = page.startsWith('reading') ? page : Number(page);
+    board.showSamples = false; // don't carry shown answers over to the next page
+    if (!readingOnBoard()) selectProblem(0);
     $('#board-message').textContent = '';
     renderBoard();
   });
@@ -571,7 +586,7 @@ function setUpBoard() {
   document.addEventListener('keydown', e => {
     if ($('#board-view').hidden) return;
     // On the reading page, keys are for typing written answers, not the number keypad.
-    if (board.page === 'reading') return;
+    if (readingOnBoard()) return;
     if (/^[0-9]$/.test(e.key)) pressKey(e.key);
     else if (e.key === 'Backspace') pressKey('back');
     else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); pressKey('next'); }
@@ -583,6 +598,6 @@ function setUpBoard() {
 buildControls();
 setUpBoard();
 setUpReadingBoard();
-ensureReading(); // add today's story if reading is on and it isn't there yet
+ensureReadings(); // add today's stories if reading is on and they aren't there yet
 saveState();
 renderPaper();

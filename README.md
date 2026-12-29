@@ -1,14 +1,10 @@
-| v0.7 | 2026-12-08 | Reading page for Grades 2 and 3: 20 stories with lessons, questions on paper and on the chalkboard, answers in the answer key |
-| `reading-samples.md` | The first sample stories, written while planning the reading page |
-| `stories.js` | The 20 reading stories (10 for Grade 2, 10 for Grade 3) with their questions and answers |
-| `reading.js` | The reading page: picking a story, the printed page, the chalkboard questions and checking |
 # Chalk & Color
 
 Fresh math worksheets every day for children in **Pre-K to Grade 3**, plus a reading page
 for Grades 2 and 3.
 Print them, or solve them on screen on a chalkboard that works well on an iPad.
 
-Each printed page has outline pictures (animals, cars, aeroplanes, rockets, robots, castles and more)
+For Pre-K to Grade 2, each printed page has outline pictures (animals, cars, aeroplanes, rockets, robots, castles and more)
 that the child can color in once the work is done.
 
 **Try it:** https://yadavruturaj.github.io/chalk-and-color/
@@ -21,19 +17,20 @@ that the child can color in once the work is done.
 3. **Print or save as PDF.** You get 2 pages with the skills mixed together, plus an answer key.
 4. **Or solve on screen.** The child taps an answer box, types with the big number buttons,
    and presses **Check my work**. Right answers turn green, wrong ones turn pink and can be fixed.
-. **Reading (Grades 2 and 3).** A third page has a short story that teaches a lesson: an Aesop's fable,
+. **Reading (Grades 2 and 3).** Grade 2 gets one story page a day and Grade 3 gets two. Each has a short story that teaches a lesson: an Aesop's fable,
    a true story about a famous person, or a new story, all told in our own words. Questions mix
    multiple choice, true or false, putting events in order, word meanings and written answers.
    On screen, the tap questions are checked; written answers are typed and a grown-up reads them.
-   A new story comes each day, with no repeats until every story for the grade has been used.
-   Untick **Add a reading page** to skip it.
+   New stories come each day, with no repeats until every story for the grade has been used.
+   Untick **Add reading** to skip it.
 
 New numbers appear every day, or whenever you press **New numbers**.
 
 ## Rules
 
-- Pre-K to Grade 1: 10 big problems per page. Grades 2 and 3: 15 problems per page (3 columns).
-  When 2-digit × 2-digit is picked, the page holds fewer (12, or 6 in big print) to leave room for working.
+- Pre-K to Grade 1: 10 big problems per page. Grade 2: 15 problems per page (3 columns).
+  Grade 3: 18 problems per page (3 columns) and no pictures.
+  When 2-digit × 2-digit is picked, the page holds fewer (6 in big print, 12 for Grade 2, 15 for Grade 3) to leave room for working.
 - "With regrouping" means at least one carry or borrow. "No regrouping" means none.
 - Subtraction never gives a negative answer.
 
@@ -55,10 +52,13 @@ No build step and no dependencies. Serve the folder with any static file server 
 |---|---|
 | `index.html` | Page structure |
 | `pictures.js` | The coloring pictures (drawn as SVG) and how they are picked for each worksheet |
+| `stories.js` | The 20 reading stories (10 for Grade 2, 10 for Grade 3) with their questions and answers |
+| `reading.js` | The reading page: picking a story, the printed page, the chalkboard questions and checking |
 | `problems.js` | Makes random problems and worksheets, following the rules above |
 | `app.js` | Draws the pages, saves choices, runs the chalkboard and the number buttons |
 | `styles.css` | Looks for the grown-up view, the printed pages and the chalkboard |
 | `REQUIREMENTS.md` | What the app must do, agreed before building |
+| `reading-samples.md` | The first sample stories, written while planning the reading page |
 
 ## Version history
 
@@ -70,6 +70,8 @@ No build step and no dependencies. Serve the folder with any static file server 
 | v0.4 | 2026-12-04 | 2-digit × 2-digit gets two working lines plus the answer (only the answer is checked); pages with it hold one row fewer; answer key shows the working |
 | v0.5 | 2026-12-04 | 17 new coloring pictures (animals, vehicles, robot, castle and more); Grades 2–3 get the more detailed ones; no picture repeats in a day, and each new worksheet brings in different ones |
 | v0.6 | 2026-12-04 | Roomier pages: Grades 2–3 get 15 problems in 3 columns, shorter header, pictures no longer cut off at the bottom |
+| v0.7 | 2026-12-08 | Reading page for Grades 2 and 3: 20 stories with lessons, questions on paper and on the chalkboard, answers in the answer key |
+| v0.8 | 2026-12-29 | Grade 3, after a real test by a 3rd grader: no pictures, 18 math problems a page instead of 15, and 2 stories a day instead of 1 |
 
 ## Ideas for later
 

@@ -506,3 +506,12 @@ textarea.written:focus { outline: none; border-style: solid; border-color: var(-
 .reading-g2 { font-size: 13pt; }
 .reading-g2 .questions { font-size: 12pt; }
 .reading-g2 .answer-lines span { height: 2.3em; }
+
+/* ===================== Pages without pictures (Grade 3) ===================== */
+.sheet.no-pics .sheet-head { height: 0.9in; }
+.board-pic.gone { display: none; }
+/* The Grade 3 answer key holds 36 problems and two stories, so its text is a little smaller. */
+.key-sheet.key-full { font-size: 10pt; }
+.key-full .key-cols ol { line-height: 1.38; }
+.key-full .key-reading { margin-top: 0.15in; }
+.key-full .key-reading ol { line-height: 1.35; }

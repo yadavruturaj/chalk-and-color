@@ -351,8 +351,14 @@ function picturesForGrade(gradeId) {
 // Picks "count" different pictures for a grade. Pictures in "avoid" (the last
 // worksheet's) are only used if there aren't enough others, so each worksheet feels new.
 function pickPictures(gradeId, count, avoid = []) {
+  if (!hasPictures(gradeId)) return [];
   const all = picturesForGrade(gradeId);
   const fresh = shuffle(all.filter(name => !avoid.includes(name)));
   const used = shuffle(all.filter(name => avoid.includes(name)));
   return [...fresh, ...used].slice(0, count);
+}
+
+// Grade 3 has no pictures: older children skip the coloring, so the room goes to problems.
+function hasPictures(gradeId) {
+  return GRADES[gradeId].pictures !== false;
 }

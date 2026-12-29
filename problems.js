@@ -128,17 +128,19 @@ const SKILLS = [
 
 // For each grade: its name, how many problems go on a page, how many columns,
 // and which skills are ticked when the parent picks that grade.
+// stories: how many reading pages a day (left out means none).
+// pictures: false means no pictures, which leaves room for more problems.
 const GRADES = {
   prek: { name: 'Pre-K', perPage: 10, columns: 2, big: true, skills: ['count', 'missing'] },
   k: { name: 'Kindergarten', perPage: 10, columns: 2, big: true, skills: ['count', 'missing', 'add1'] },
   g1: { name: 'Grade 1', perPage: 10, columns: 2, big: true, skills: ['add1', 'sub1', 'add2'] },
-  g2: { reading: true, name: 'Grade 2', perPage: 15, columns: 3, big: false, skills: ['add2r', 'sub2r', 'add3'] },
-  g3: { reading: true, name: 'Grade 3', perPage: 15, columns: 3, big: false, skills: ['add3r', 'sub3r', 'mul1x1', 'mul2x1'] },
+  g2: { stories: 1, name: 'Grade 2', perPage: 15, columns: 3, big: false, skills: ['add2r', 'sub2r', 'add3'] },
+  g3: { stories: 2, pictures: false, name: 'Grade 3', perPage: 18, columns: 3, big: false, skills: ['add3r', 'sub3r', 'mul1x1', 'mul2x1'] },
 };
 
 const PAGES_PER_DAY = 2;
 
-// Each page gets 2 coloring pictures at the top and 4 at the bottom (see pictures.js).
+// Each page (except in Grade 3) gets 2 coloring pictures at the top and 4 at the bottom (see pictures.js).
 const PICTURES_PER_PAGE = 6;
 
 // ---------- Whole worksheet ----------
