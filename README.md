@@ -17,7 +17,8 @@ that the child can color in once the work is done.
 3. **Print or save as PDF.** You get 2 pages with the skills mixed together, plus an answer key.
 4. **Or solve on screen.** The child taps an answer box, types with the big number buttons,
    and presses **Check my work**. Right answers turn green, wrong ones turn pink and can be fixed.
-. **Reading (Grades 2 and 3).** Grade 2 gets one story page a day and Grade 3 gets two. Each has a short story that teaches a lesson: an Aesop's fable,
+   Getting everything right sets off a shower of stars.
+5. **Reading (Grades 2 and 3).** Grade 2 gets one story page a day and Grade 3 gets two. Each has a short story that teaches a lesson: an Aesop's fable,
    a true story about a famous person, or a new story, all told in our own words. Questions mix
    multiple choice, true or false, putting events in order, word meanings and written answers.
    On screen, the tap questions are checked; written answers are typed and a grown-up reads them.
